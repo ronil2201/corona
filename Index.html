@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COVID-19 — A World Remembers</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Syne:wght@400;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#faf7f2;--warm:#f5efe5;--paper:#efe8db;--blush:#f2ddd5;
+  --dusk:#e8d5c4;--rose:#c9736a;--terracotta:#b85c52;--brick:#943d35;
+  --sage:#7a9e8e;--sage-light:#b8d4c8;--sage-mid:#9dbfb2;
+  --slate:#6b7c8a;--charcoal:#2d2d35;--ink:#1a1a22;
+  --mid:#4a4a55;--soft:#8a8898;--gold:#c4974a;--gold-light:#e8c98a;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Cormorant',serif;overflow-x:hidden;cursor:none}
+#cur{position:fixed;width:10px;height:10px;background:var(--rose);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:multiply}
+#cur2{position:fixed;width:36px;height:36px;border:1px solid rgba(201,115,106,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .12s,top .12s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(250,247,242,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav-logo{font-family:'Syne Mono',monospace;font-size:.6rem;letter-spacing:.45em;text-transform:uppercase;color:var(--mid)}
+.nav-right{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.nav-link{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);text-decoration:none;transition:color .3s}
+.nav-link:hover{color:var(--rose)}
+.nav-pill{background:var(--rose);color:#fff;padding:.28rem .8rem;border-radius:20px;font-family:'Syne',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;animation:pillPulse 3s ease-in-out infinite}
+@keyframes pillPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,115,106,.4)}50%{box-shadow:0 0 0 8px rgba(201,115,106,0)}}
+/* HEARTBEAT INTRO */
+#intro-screen{position:fixed;inset:0;background:#08080c;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1.4s ease}
+#intro-screen.gone{opacity:0;pointer-events:none}
+#ecg-canvas{width:min(700px,90vw);height:110px}
+.intro-label{font-family:'Syne Mono',monospace;font-size:.62rem;letter-spacing:.55em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-top:1.8rem;animation:iBlink 1.5s ease-in-out infinite}
+@keyframes iBlink{0%,100%{opacity:.22}50%{opacity:.65}}
+.intro-date{font-family:'Cormorant',serif;font-style:italic;font-size:1.3rem;color:rgba(255,255,255,.45);margin-top:.6rem;opacity:0;transition:opacity 1s ease}
+/* VIRUS TRAIL */
+.v-trail{position:fixed;pointer-events:none;z-index:9990;border-radius:50%;border:1px solid rgba(201,115,106,.4);animation:trailOut .9s ease forwards;transform:translate(-50%,-50%)}
+@keyframes trailOut{to{opacity:0;transform:translate(-50%,-50%) scale(3.5)}}
+/* PAGE FOG */
+#page-fog{position:fixed;inset:0;pointer-events:none;z-index:490;opacity:0;transition:opacity 3s ease;background:radial-gradient(ellipse 80% 80% at 50% 50%,transparent 25%,rgba(190,175,160,.1) 60%,rgba(165,148,130,.3) 100%)}
+/* CRACK OVERLAY */
+#crack-overlay{position:fixed;inset:0;pointer-events:none;z-index:600;opacity:0;transition:opacity .4s ease}
+#crack-canvas{width:100%;height:100%;position:absolute;inset:0}
+/* EMERGENCY BAR */
+#emg-bar{position:fixed;top:0;left:0;right:0;z-index:8500;background:#b91c1c;color:#fff;padding:.65rem 2rem;display:flex;align-items:center;gap:1.2rem;transform:translateY(-100%);transition:transform .5s cubic-bezier(.16,1,.3,1);box-shadow:0 4px 24px rgba(185,28,28,.5)}
+#emg-bar.show{transform:translateY(0)}
+.emg-dot{width:9px;height:9px;border-radius:50%;background:#fff;flex-shrink:0;animation:emgBlink .55s ease-in-out infinite}
+@keyframes emgBlink{0%,100%{opacity:1}50%{opacity:.08}}
+.emg-txt{font-family:'Syne Mono',monospace;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;flex:1}
+.emg-dt{font-family:'Syne Mono',monospace;font-size:.58rem;color:rgba(255,255,255,.55);letter-spacing:.18em}
+.emg-x{background:none;border:none;color:rgba(255,255,255,.55);font-size:1.1rem;cursor:pointer;line-height:1;padding:0 .4rem}
+/* ICU SECTION */
+#icu-section{background:#111118;padding:6rem 4rem;overflow:hidden}
+.icu-wrap{max-width:960px;margin:0 auto;text-align:center}
+.icu-lbl{font-family:'Syne Mono',monospace;font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:.8rem;display:block}
+#icu-canvas{width:100%;height:130px;display:block;border-radius:8px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.06)}
+.icu-stats{display:flex;gap:3rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap}
+.icu-stat-n{font-family:'Syne Mono',monospace;font-size:1.7rem;font-weight:700;display:block;line-height:1}
+.icu-stat-l{font-family:'Syne Mono',monospace;font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:.3rem;display:block}
+.c-red{color:#ef4444}.c-amber{color:#f59e0b}.c-green{color:var(--sage-mid)}
+/* O2 METER */
+#o2-section{background:var(--warm);padding:6rem 4rem}
+.o2-grid{max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.o2-text h2{font-family:'Cormorant',serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:300;line-height:1.05;margin-bottom:1rem}
+.o2-text h2 em{color:var(--rose);font-style:italic}
+.o2-text p{font-size:1rem;line-height:1.9;color:var(--mid);font-style:italic}
+.o2-dial{text-align:center}
+#o2Canvas{width:220px;height:220px;margin:0 auto;display:block}
+.o2-reading{font-family:'Syne',sans-serif;font-size:3.2rem;font-weight:800;display:block;line-height:1;transition:color .8s}
+.o2-unit{font-family:'Syne Mono',monospace;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);margin-top:.3rem;display:block}
+/* ISOLATION */
+#isolation-sec{position:relative;min-height:100vh;background:var(--cream);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#iso-vig{position:absolute;inset:0;pointer-events:none;z-index:5;transition:box-shadow .3s}
+.iso-content{position:relative;z-index:10;text-align:center;max-width:580px;padding:2rem}
+.iso-content h2{font-family:'Cormorant',serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:300;line-height:1.05;margin-bottom:1.2rem}
+.iso-content h2 em{color:var(--rose);font-style:italic}
+.iso-content p{font-size:1.05rem;line-height:1.9;color:var(--mid);font-style:italic;margin-bottom:.8rem}
+.iso-days{font-family:'Syne',sans-serif;font-size:5.5rem;font-weight:800;color:var(--rose);display:block;line-height:1;margin:.8rem 0}
+.iso-sub{font-family:'Syne Mono',monospace;font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:var(--soft)}
+/* GLITCH */
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;width:100%}
+.glitch::before{left:2px;text-shadow:-1px 0 var(--rose);clip:rect(20px,9999px,76px,0);animation:gl1 3.5s infinite linear}
+.glitch::after{left:-2px;text-shadow:2px 0 rgba(122,158,142,.6);clip:rect(65px,9999px,100px,0);animation:gl2 2.5s infinite linear}
+@keyframes gl1{0%,90%,100%{clip:rect(0,0,0,0)}92%{clip:rect(20px,9999px,55px,0);transform:skew(.4deg)}95%{clip:rect(48px,9999px,76px,0);transform:skew(-.3deg)}}
+@keyframes gl2{0%,85%,100%{clip:rect(0,0,0,0)}87%{clip:rect(65px,9999px,90px,0);transform:skew(.5deg)}91%{clip:rect(14px,9999px,50px,0);transform:skew(-.2deg)}}
+/* REDACT */
+.redact{display:inline;cursor:pointer;transition:background .25s,color .25s;border-radius:2px;padding:0 1px}
+.redact:hover{background:var(--ink)!important;color:transparent!important}
+/* 7M DOTS */
+#dots-sec{background:#0d0d12;padding:7rem 4rem;overflow:hidden}
+.dots-hdr{text-align:center;margin-bottom:2.5rem}
+.dots-hdr h2{font-family:'Cormorant',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:300;color:var(--cream);margin-bottom:.6rem}
+.dots-hdr h2 em{color:var(--rose);font-style:italic}
+.dots-hdr p{font-size:.95rem;font-style:italic;color:rgba(250,247,242,.35);line-height:1.8}
+#dots-canvas{width:100%;height:380px;display:block;cursor:crosshair}
+.dots-ctr{text-align:center;margin-top:1.2rem}
+.dots-ctr-n{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--rose);display:block}
+.dots-ctr-l{font-family:'Syne Mono',monospace;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.28)}
+
+/* SCROLLJACK */
+#sj-sec{background:var(--charcoal);min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.sj-inner{text-align:center;padding:2rem;max-width:560px;position:relative;z-index:5}
+.sj-inner h2{font-family:'Cormorant',serif;font-size:clamp(2.2rem,5.5vw,4rem);font-weight:300;color:var(--cream);line-height:1.05;margin-bottom:1.2rem}
+.sj-inner p{font-family:'Cormorant',serif;font-style:italic;font-size:1.1rem;color:rgba(250,247,242,.4);line-height:1.9}
+.sj-num{font-family:'Syne',sans-serif;font-size:5rem;font-weight:800;color:var(--rose);display:block;margin:.8rem 0;line-height:1}
+.sj-sub{font-family:'Syne Mono',monospace;font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-top:.8rem;display:block}
+.sj-walls{position:absolute;inset:0;pointer-events:none}
+#sj-t,#sj-b{position:absolute;left:0;right:0;background:var(--ink);transition:height 2.8s cubic-bezier(.16,1,.3,1)}
+#sj-l,#sj-r{position:absolute;top:0;bottom:0;background:var(--ink);transition:width 2.8s cubic-bezier(.16,1,.3,1)}
+#sj-t{top:0;height:0}#sj-b{bottom:0;height:0}#sj-l{left:0;width:0}#sj-r{right:0;width:0}
+/* SOUND BTN */
+#snd-btn{position:fixed;bottom:2rem;right:2rem;z-index:800;width:44px;height:44px;border-radius:50%;background:rgba(250,247,242,.92);border:1px solid var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 4px 18px rgba(0,0,0,.1);transition:all .3s;backdrop-filter:blur(8px)}
+#snd-btn:hover{transform:scale(1.1)}
+
+/* SHARED */
+.sec-tag{display:flex;align-items:center;gap:.8rem;margin-bottom:1.8rem}
+.sec-tag::before{content:'';width:28px;height:1px;background:var(--rose);flex-shrink:0}
+.sec-tag span{font-family:'Syne Mono',monospace;font-size:.6rem;letter-spacing:.45em;text-transform:uppercase;color:var(--rose)}
+.sec-tag.center{justify-content:center}.sec-tag.center::before{display:none}.sec-tag.center::after{content:'';width:28px;height:1px;background:var(--rose)}
+.rev{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.rev-l{opacity:0;transform:translateX(-40px);transition:opacity .9s ease,transform .9s ease}
+.rev-r{opacity:0;transform:translateX(40px);transition:opacity .9s ease,transform .9s ease}
+.rev.v,.rev-l.v,.rev-r.v{opacity:1;transform:translate(0)}
+
+/* ══ HERO ══ */
+#hero{min-height:100vh;background:var(--cream);position:relative;overflow:hidden;display:flex;align-items:center}
+.geo-circle-1{position:absolute;right:-12%;top:-8%;width:650px;height:650px;border-radius:50%;background:radial-gradient(circle,var(--blush),rgba(242,221,213,.15) 55%,transparent 70%);animation:gf1 22s ease-in-out infinite}
+.geo-circle-2{position:absolute;left:-6%;bottom:-12%;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,var(--sage-light),rgba(184,212,200,.12) 55%,transparent 70%);animation:gf2 28s ease-in-out infinite}
+@keyframes gf1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-25px,18px) scale(1.04)}}
+@keyframes gf2{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-25px)}}
+.float-cell{position:absolute;border-radius:50%;animation:floatCell ease-in-out infinite;opacity:0}
+@keyframes floatCell{0%{opacity:0;transform:translateY(20px) scale(.8)}20%{opacity:.7}80%{opacity:.4}100%{opacity:0;transform:translateY(-80px) scale(1.1)}}
+.hero-layout{max-width:1380px;margin:0 auto;padding:8rem 4rem 5rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:10}
+.hero-tag{display:flex;align-items:center;gap:.8rem;margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s ease .6s forwards}
+.hero-tag-line{width:28px;height:1px;background:var(--rose)}
+.hero-tag span{font-family:'Syne Mono',monospace;font-size:.62rem;letter-spacing:.5em;text-transform:uppercase;color:var(--rose)}
+.hero-h1{font-family:'Cormorant',serif;font-size:clamp(3.8rem,7.5vw,7rem);font-weight:300;line-height:.92;letter-spacing:-.02em;overflow:hidden}
+.hero-h1 .line{display:block;opacity:0;transform:translateY(110%);animation:lineDrop .9s cubic-bezier(.16,1,.3,1) forwards}
+.hero-h1 .line:nth-child(1){animation-delay:.9s}
+.hero-h1 .line:nth-child(2){animation-delay:1.1s;font-style:italic;color:var(--rose)}
+.hero-h1 .line:nth-child(3){animation-delay:1.3s;font-weight:700}
+@keyframes lineDrop{to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+.hero-divider{width:60px;height:1px;background:var(--dusk);margin:2.2rem 0;opacity:0;animation:fadeUp .6s ease 1.7s forwards}
+.hero-body{font-size:1.1rem;line-height:1.9;color:var(--mid);max-width:460px;opacity:0;animation:fadeUp .8s ease 1.9s forwards;font-style:italic}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.5rem;opacity:0;animation:fadeUp .8s ease 2.1s forwards}
+.hstat{padding:1.4rem;background:var(--warm);border:1px solid var(--paper);border-radius:12px;transition:all .4s;cursor:default;position:relative;overflow:hidden}
+.hstat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.hstat:hover::before{transform:scaleX(1)}
+.hstat:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,0,0,.08)}
+.hstat-n{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--rose);display:block;line-height:1}
+.hstat-l{font-family:'Syne Mono',monospace;font-size:.58rem;letter-spacing:.22em;color:var(--soft);text-transform:uppercase;margin-top:.25rem;display:block}
+.hero-right{position:relative;display:flex;align-items:center;justify-content:center;opacity:0;animation:fadeUp 1s ease 2.3s forwards}
+#virusCanvas{width:100%;max-width:480px;aspect-ratio:1}
+.scroll-cue{position:absolute;bottom:2rem;left:4rem;display:flex;align-items:center;gap:1rem;opacity:0;animation:fadeUp .8s ease 3s forwards}
+.scroll-line{width:50px;height:1px;background:var(--dusk);position:relative;overflow:hidden}
+.scroll-line::after{content:'';position:absolute;inset:0;background:var(--rose);animation:scanLine 2s ease-in-out infinite;transform:translateX(-100%)}
+@keyframes scanLine{to{transform:translateX(200%)}}
+.scroll-cue span{font-family:'Syne Mono',monospace;font-size:.58rem;letter-spacing:.4em;text-transform:uppercase;color:var(--soft)}
+
+/* MARQUEE */
+.marquee-strip{background:var(--charcoal);padding:.75rem 0;overflow:hidden}
+.marquee-inner{display:flex;white-space:nowrap;animation:marqScroll 22s linear infinite}
+.marquee-inner span{font-family:'Syne Mono',monospace;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:0 2rem}
+.marquee-inner .dot{color:var(--rose);opacity:.5}
+@keyframes marqScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══ WORLD MAP ══ */
+.map-wrap{position:relative;background:var(--paper);border-radius:16px;overflow:hidden;padding:2rem}
+#mapCanvas{width:100%;height:420px;display:block}
+.map-legend{display:flex;gap:2rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap}
+.ml-item{display:flex;align-items:center;gap:.5rem;font-family:'Syne Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--soft)}
+.ml-dot{width:10px;height:10px;border-radius:50%}
+.map-tooltip{position:absolute;background:var(--charcoal);color:var(--cream);padding:.6rem 1rem;border-radius:8px;font-family:'Syne Mono',monospace;font-size:.65rem;letter-spacing:.1em;pointer-events:none;opacity:0;transition:opacity .2s;z-index:10;white-space:nowrap}
+.country-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:2rem}
+.cc-card{background:var(--cream);border:1px solid var(--paper);border-radius:12px;padding:1.2rem;transition:all .4s;cursor:default;position:relative;overflow:hidden}
+.cc-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.08);border-color:var(--dusk)}
+.cc-flag{font-size:1.6rem;margin-bottom:.5rem;display:block}
+.cc-name{font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:.3rem}
+.cc-deaths{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--rose);display:block;line-height:1}
+.cc-label{font-family:'Syne Mono',monospace;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.cc-bar{height:3px;background:var(--paper);border-radius:2px;margin-top:.8rem;overflow:hidden}
+.cc-bar-fill{height:100%;background:linear-gradient(to right,var(--rose),var(--gold));border-radius:2px;width:0;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+
+/* ══ WAVE CHART ══ */
+#wavechart{background:var(--cream);padding:8rem 4rem;overflow:hidden}
+.wc-container{max-width:1300px;margin:0 auto}
+.wc-header{text-align:center;margin-bottom:4rem}
+.wc-header h2{font-family:'Cormorant',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:300;margin-bottom:.8rem}
+.wc-header h2 em{color:var(--rose);font-style:italic}
+.wc-header p{font-size:1.05rem;font-style:italic;color:var(--mid);line-height:1.8}
+.chart-wrap{background:var(--warm);border-radius:20px;padding:2.5rem;border:1px solid var(--paper);position:relative}
+#waveCanvas{width:100%;height:300px;display:block}
+.wave-labels{display:flex;justify-content:space-between;margin-top:1rem;padding:0 .5rem}
+.wl{font-family:'Syne Mono',monospace;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--soft)}
+.variant-chips{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem;justify-content:center}
+.vc-chip{padding:.35rem 1rem;border-radius:20px;font-family:'Syne Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid;cursor:pointer;transition:all .3s}
+.vc-chip.alpha{color:var(--rose);border-color:rgba(201,115,106,.3);background:rgba(201,115,106,.08)}
+.vc-chip.delta{color:var(--terracotta);border-color:rgba(184,92,82,.3);background:rgba(184,92,82,.1)}
+.vc-chip.omicron{color:var(--gold);border-color:rgba(196,151,74,.3);background:rgba(196,151,74,.08)}
+.vc-chip:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+
+/* ══ SILENCE ══ */
+#silence{background:var(--warm);display:grid;grid-template-columns:1fr 1fr;min-height:100vh;overflow:hidden}
+.silence-art{position:relative;overflow:hidden}
+.sky-day{position:absolute;inset:0;background:linear-gradient(180deg,#c8dce8 0%,#dae8f0 30%,#eaeee8 60%,#d4cbbf 100%)}
+.cloud{position:absolute;border-radius:50px;background:rgba(255,255,255,.7);animation:cloudDrift linear infinite}
+@keyframes cloudDrift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+.bld-layer{position:absolute;bottom:32%;left:0;right:0;display:flex;align-items:flex-end;padding:0 4%}
+.bld{flex-shrink:0;border-radius:2px 2px 0 0;position:relative}
+.road-scene{position:absolute;bottom:0;left:0;right:0;height:33%}
+.road-base{position:absolute;inset:0;background:linear-gradient(180deg,#c8c0b4,#b8b0a4)}
+.road-mid-line{position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,rgba(255,255,255,.5) 0,rgba(255,255,255,.5) 20px,transparent 20px,transparent 40px);animation:roadMove .7s linear infinite}
+@keyframes roadMove{to{background-position:0 40px}}
+.road-shoulder-l{position:absolute;left:12%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.25)}
+.road-shoulder-r{position:absolute;right:12%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.25)}
+.road-mist{position:absolute;bottom:0;left:-20%;right:-20%;height:40%;background:radial-gradient(ellipse at 50% 100%,rgba(200,192,180,.5),transparent 70%);animation:mistDrift 12s ease-in-out infinite alternate}
+@keyframes mistDrift{from{opacity:.4;transform:translateX(-3%)}to{opacity:.8;transform:translateX(3%)}}
+.park-elm{position:absolute;bottom:33%;left:22%}
+.bench-seat{width:30px;height:5px;background:#a89880;border-radius:2px}
+.bench-legs{display:flex;justify-content:space-between;width:24px;margin:0 auto}
+.bench-leg-el{width:3px;height:10px;background:#a89880}
+.lamp-post{position:absolute;bottom:33%;right:18%;width:3px;height:80px;background:#bbb0a0}
+.lamp-post::before{content:'';position:absolute;top:0;right:0;width:24px;height:3px;background:#bbb0a0}
+.lamp-post::after{content:'';position:absolute;top:3px;right:-1px;width:6px;height:6px;border-radius:50%;background:rgba(255,220,120,.5);box-shadow:0 0 14px 8px rgba(255,220,120,.18)}
+.pigeon{position:absolute;bottom:calc(33% + 4px);animation:pigeonWalk 14s linear infinite}
+@keyframes pigeonWalk{0%{left:70%;opacity:0}5%{opacity:.7}85%{opacity:.5}100%{left:10%;opacity:0}}
+.pigeon-body{width:14px;height:8px;background:#b0a898;border-radius:50%;position:relative}
+.pigeon-head{width:6px;height:6px;background:#a09888;border-radius:50%;position:absolute;right:-3px;top:-3px}
+.silence-text{padding:6rem 4rem;display:flex;flex-direction:column;justify-content:center}
+.silence-text h2{font-family:'Cormorant',serif;font-size:clamp(2.2rem,4.5vw,4rem);font-weight:300;line-height:1.05;letter-spacing:-.01em;margin-bottom:2rem}
+.silence-text h2 em{font-style:italic;color:var(--rose)}
+.silence-text p{font-size:1.05rem;line-height:1.95;color:var(--mid);margin-bottom:1.2rem;font-style:italic}
+.pull-quote{margin:2rem 0;padding:1.4rem 1.8rem;border-left:3px solid var(--rose);background:var(--blush);border-radius:0 8px 8px 0}
+.pull-quote p{font-size:1.1rem;font-style:italic;color:var(--ink);line-height:1.7;margin:0}
+.pull-quote cite{font-family:'Syne Mono',monospace;font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin-top:.5rem;display:block}
+
+/* ══ FEAR ══ */
+#fear{background:var(--cream);padding:8rem 4rem;position:relative;overflow:hidden}
+.fbg1{position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:480px;height:480px;border-radius:50%;background:radial-gradient(var(--blush),transparent 70%);opacity:.5;pointer-events:none}
+.fbg2{position:absolute;left:-60px;bottom:-80px;width:380px;height:380px;border-radius:50%;background:radial-gradient(var(--sage-light),transparent 70%);opacity:.4;pointer-events:none}
+.fear-container{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:5fr 7fr;gap:7rem;align-items:start;position:relative;z-index:5}
+.fear-left h2{font-family:'Cormorant',serif;font-size:clamp(2.8rem,5.5vw,4.5rem);font-weight:300;line-height:1;margin-bottom:1.8rem;letter-spacing:-.02em}
+.fear-left h2 em{color:var(--rose);font-style:italic}
+.fear-left p{font-size:1.05rem;line-height:1.9;color:var(--mid);font-style:italic;margin-bottom:1.2rem}
+.fear-counter{margin-top:2.5rem;padding:2rem;background:var(--charcoal);border-radius:16px;color:var(--cream);text-align:center}
+.fear-counter-n{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:var(--rose);display:block;line-height:1;margin-bottom:.3rem}
+.fear-counter-l{font-family:'Syne Mono',monospace;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.fear-items{display:flex;flex-direction:column;gap:1rem}
+.fi{display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:start;padding:1.6rem;background:var(--warm);border-radius:14px;border:1px solid var(--paper);transition:all .4s;cursor:default}
+.fi:hover{transform:translateX(8px);border-color:var(--dusk);box-shadow:0 8px 28px rgba(0,0,0,.06)}
+.fi-num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;line-height:1;color:var(--paper);-webkit-text-stroke:1px var(--dusk)}
+.fi-body h4{font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:.35rem}
+.fi-body p{font-size:.92rem;line-height:1.75;color:var(--mid);font-style:italic}
+.fi-tag{display:inline-block;margin-top:.5rem;padding:.2rem .65rem;border-radius:20px;font-family:'Syne Mono',monospace;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase}
+.fi-tag.t-red{background:rgba(201,115,106,.12);color:var(--rose)}
+.fi-tag.t-sage{background:rgba(122,158,142,.12);color:var(--sage)}
+.fi-tag.t-gold{background:rgba(196,151,74,.12);color:var(--gold)}
+
+/* ══ TIMELINE ══ */
+#timeline{background:var(--charcoal);padding:9rem 4rem;overflow:hidden;position:relative}
+.tl-wave{position:absolute;top:0;left:0;right:0;height:70px;background:var(--cream);clip-path:ellipse(55% 100% at 50% 0)}
+.tl-header{max-width:700px;margin:0 auto 5rem;text-align:center}
+.tl-header h2{font-family:'Cormorant',serif;font-size:clamp(2.4rem,5.5vw,4rem);font-weight:300;color:var(--cream);line-height:1.05;margin-bottom:.8rem}
+.tl-header h2 em{color:var(--rose);font-style:italic}
+.tl-header p{font-size:1.05rem;font-style:italic;color:rgba(250,247,242,.45);line-height:1.8}
+.tl-strip{max-width:1280px;margin:0 auto;position:relative;padding-bottom:3rem}
+.tl-line{position:absolute;top:30px;left:0;right:0;height:1px;background:rgba(255,255,255,.08)}
+.tl-line-fill{position:absolute;top:30px;left:0;height:1px;background:linear-gradient(to right,var(--rose),var(--gold));width:0;transition:width 2s cubic-bezier(.16,1,.3,1)}
+.tl-events{display:grid;grid-template-columns:repeat(6,1fr);gap:1.5rem;position:relative}
+.tl-ev{position:relative;padding-top:4.5rem;opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.tl-ev.v{opacity:1;transform:translateY(0)}
+.tl-ev::before{content:'';position:absolute;top:22px;left:0;width:16px;height:16px;border-radius:50%;background:var(--charcoal);border:2px solid rgba(255,255,255,.2);transition:all .4s;transform:translateX(-1px)}
+.tl-ev.v::before{border-color:var(--rose)}
+.tl-ev:hover::before{background:var(--rose);box-shadow:0 0 0 5px rgba(201,115,106,.2);transform:translateX(-1px) scale(1.3)}
+.tl-ev-year{font-family:'Syne Mono',monospace;font-size:.56rem;letter-spacing:.32em;color:var(--rose);text-transform:uppercase;margin-bottom:.4rem}
+.tl-ev-title{font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;color:var(--cream);margin-bottom:.5rem;line-height:1.25}
+.tl-ev-desc{font-family:'Cormorant',serif;font-size:.92rem;font-style:italic;color:rgba(250,247,242,.42);line-height:1.65}
+.tl-badge{display:inline-block;margin-top:.6rem;padding:.22rem .55rem;border-radius:20px;font-family:'Syne Mono',monospace;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase}
+.b-red{background:rgba(201,115,106,.15);border:1px solid rgba(201,115,106,.3);color:var(--rose)}
+.b-sage{background:rgba(122,158,142,.15);border:1px solid rgba(122,158,142,.3);color:var(--sage-mid)}
+.b-gold{background:rgba(196,151,74,.15);border:1px solid rgba(196,151,74,.3);color:var(--gold-light)}
+
+/* ══ HEALTHCARE DIARY ══ */
+#diary{background:var(--warm);padding:8rem 4rem;overflow:hidden}
+.diary-container{max-width:900px;margin:0 auto}
+.diary-header{text-align:center;margin-bottom:4rem}
+.diary-header h2{font-family:'Cormorant',serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:300;margin-bottom:.8rem}
+.diary-header h2 em{color:var(--rose);font-style:italic}
+.diary-header p{font-size:1.05rem;font-style:italic;color:var(--mid);line-height:1.8}
+.diary-book{background:var(--cream);border-radius:20px;border:1px solid var(--paper);overflow:hidden;box-shadow:0 20px 80px rgba(0,0,0,.08)}
+.diary-tabs{display:flex;border-bottom:1px solid var(--paper)}
+.diary-tab{flex:1;padding:1rem;font-family:'Syne Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;text-align:center;cursor:pointer;color:var(--soft);border:none;background:transparent;transition:all .3s;position:relative}
+.diary-tab.active{color:var(--rose)}
+.diary-tab.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--rose)}
+.diary-page{display:none;padding:2.5rem;animation:pageIn .5s ease}
+.diary-page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.diary-date{font-family:'Syne Mono',monospace;font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--rose);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem}
+.diary-date::before{content:'';width:20px;height:1px;background:var(--rose)}
+.diary-entry{font-family:'Cormorant',serif;font-size:1.15rem;line-height:2;color:var(--ink);font-style:italic}
+.diary-entry p{margin-bottom:1.2rem}
+.diary-entry .highlight{color:var(--rose);font-weight:600;font-style:normal}
+.diary-signature{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--paper);font-family:'Syne Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+
+/* ══ HEROES ══ */
+#heroes{background:var(--paper);padding:8rem 4rem;overflow:hidden}
+.heroes-header{max-width:1280px;margin:0 auto 4rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:end}
+.heroes-header h2{font-family:'Cormorant',serif;font-size:clamp(2.4rem,5.5vw,4rem);font-weight:300;line-height:1.05}
+.heroes-header h2 em{color:var(--sage);font-style:italic}
+.heroes-header p{font-size:1.05rem;font-style:italic;color:var(--mid);line-height:1.9}
+.heroes-cards{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--dusk)}
+.hc{position:relative;aspect-ratio:2/3;overflow:hidden;cursor:pointer;background:var(--cream)}
+.hc-art{position:absolute;inset:0;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.hc:hover .hc-art{transform:scale(1.04)}
+.doc-art{background:linear-gradient(165deg,var(--blush),#e8cfc5 40%,#ddc0b5)}
+.pol-art{background:linear-gradient(165deg,#d0d8e4,#c0ccd8 40%,#b0bccc)}
+.nur-art{background:linear-gradient(165deg,#cee0d8,#bdd5ca 40%,#aac8bc)}
+.fig-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:28%}
+.fig{display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
+.fig-head{border-radius:50%;position:relative;margin-bottom:4px}
+.fig-torso{position:relative;border-radius:6px 6px 0 0}
+.fig-arms{position:absolute;border-radius:8px}
+.fig-legs-wrap{display:flex;gap:5px;margin-top:3px}
+.fig-leg-el{border-radius:4px}
+.fig-doc .fig-head{width:38px;height:38px;background:#c4a090}
+.fig-doc .fig-head::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:28px;height:14px;background:#e8f0f5;border-radius:0 0 7px 7px}
+.fig-doc .fig-torso{width:64px;height:88px;background:#e8eef8}
+.fig-doc .fig-torso::before{content:'+';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:1.8rem;font-weight:900;color:var(--rose);line-height:1;font-family:'Syne',sans-serif}
+.fig-doc .fig-arms{top:12px;left:-20px;right:-20px;height:12px;background:#e8eef8}
+.fig-doc .fig-leg-el{width:26px;height:44px;background:#d0c8bc}
+.doc-glow{position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(201,115,106,.22),transparent 70%);animation:heroGlow 4s ease-in-out infinite}
+.fig-pol .fig-head{width:38px;height:38px;background:#8090a8}
+.fig-pol .fig-head::before{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:46px;height:14px;background:#485a78;border-radius:4px 4px 0 0}
+.fig-pol .fig-torso{width:64px;height:88px;background:#485a78}
+.fig-pol .fig-torso::after{content:'★';position:absolute;top:12px;left:50%;transform:translateX(-50%);font-size:1.3rem;color:var(--gold)}
+.fig-pol .fig-arms{top:12px;left:-20px;right:-20px;height:12px;background:#485a78}
+.fig-pol .fig-leg-el{width:26px;height:44px;background:#485a78}
+.pol-glow{position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(72,90,120,.25),transparent 70%);animation:heroGlow 4s ease-in-out 1.2s infinite}
+.fig-nur .fig-head{width:38px;height:38px;background:#a0b8a8}
+.fig-nur .fig-head::after{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:34px;height:14px;background:#6a9e8a;border-radius:4px 4px 0 0}
+.fig-nur .fig-torso{width:64px;height:88px;background:#6a9e8a}
+.fig-nur .fig-torso::after{content:'♥';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:1.2rem;color:#fff;opacity:.8}
+.fig-nur .fig-arms{top:12px;left:-20px;right:-20px;height:12px;background:#6a9e8a}
+.fig-nur .fig-leg-el{width:26px;height:44px;background:#b0c8c0}
+.nur-glow{position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(106,158,138,.25),transparent 70%);animation:heroGlow 4s ease-in-out 2.4s infinite}
+@keyframes heroGlow{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.18)}}
+.hc-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hcp{position:absolute;border-radius:50%;animation:hcpFloat linear infinite}
+@keyframes hcpFloat{0%{opacity:0;transform:translateY(100%)}10%{opacity:.8}90%{opacity:.3}100%{opacity:0;transform:translateY(-400px)}}
+.hc-label{position:absolute;bottom:0;left:0;right:0;padding:3rem 2rem 2rem;background:linear-gradient(to top,rgba(0,0,0,.5),transparent);color:#fff;z-index:10}
+.hc-label h3{font-family:'Cormorant',serif;font-size:1.7rem;font-weight:400;margin-bottom:.2rem}
+.hc-label p{font-family:'Syne Mono',monospace;font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;opacity:.55}
+.hc-quote{font-family:'Cormorant',serif;font-style:italic;font-size:.92rem;opacity:0;margin-top:.5rem;max-height:0;overflow:hidden;transition:all .4s .1s}
+.hc:hover .hc-quote{opacity:.7;max-height:60px}
+
+/* ══ VACCINE RACE ══ */
+#vaccine{background:var(--cream);padding:8rem 4rem;overflow:hidden}
+.vax-container{max-width:1280px;margin:0 auto}
+.vax-header{text-align:center;margin-bottom:4rem}
+.vax-header h2{font-family:'Cormorant',serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:300;margin-bottom:.8rem}
+.vax-header h2 em{color:var(--sage);font-style:italic}
+.vax-header p{font-size:1.05rem;font-style:italic;color:var(--mid);line-height:1.8}
+.vax-bars{display:flex;flex-direction:column;gap:1.2rem;max-width:900px;margin:0 auto}
+.vb{display:grid;grid-template-columns:180px 1fr 80px;gap:1.2rem;align-items:center}
+.vb-name{font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.vb-track{background:var(--paper);border-radius:6px;height:14px;overflow:hidden;position:relative}
+.vb-fill{height:100%;border-radius:6px;width:0;transition:width 1.4s cubic-bezier(.16,1,.3,1);position:relative}
+.vb-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3))}
+.vb-days{font-family:'Syne Mono',monospace;font-size:.65rem;letter-spacing:.1em;color:var(--soft);text-align:right}
+.vb.covid .vb-fill{background:linear-gradient(to right,var(--rose),var(--gold))}
+.vb.flu .vb-fill{background:linear-gradient(to right,var(--sage),var(--sage-mid))}
+.vb.polio .vb-fill{background:linear-gradient(to right,var(--slate),#8a9aaa)}
+.vb.smallpox .vb-fill{background:linear-gradient(to right,#a8987a,var(--gold-light))}
+.vax-note{text-align:center;margin-top:2rem;font-family:'Cormorant',serif;font-style:italic;font-size:1rem;color:var(--soft)}
+
+/* ══ MEMORIAL WALL ══ */
+#memorial{background:var(--charcoal);padding:8rem 4rem;position:relative;overflow:hidden}
+.mem-wave{position:absolute;top:0;left:0;right:0;height:70px;background:var(--cream);clip-path:ellipse(55% 100% at 50% 0)}
+.mem-container{max-width:1300px;margin:0 auto}
+.mem-header{text-align:center;margin-bottom:4rem}
+.mem-header h2{font-family:'Cormorant',serif;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:300;color:var(--cream);margin-bottom:.8rem}
+.mem-header h2 em{color:var(--rose);font-style:italic}
+.mem-header p{font-size:1.05rem;font-style:italic;color:rgba(250,247,242,.4);line-height:1.8}
+/* Candle interactive */
+.candle-interact{text-align:center;margin-bottom:3rem;position:relative;z-index:10}
+.ci-btn{padding:.8rem 2rem;border-radius:30px;border:1px solid rgba(201,115,106,.4);background:rgba(201,115,106,.1);color:var(--rose);font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.ci-btn:hover{background:rgba(201,115,106,.2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,115,106,.2)}
+.ci-count{font-family:'Syne Mono',monospace;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:.8rem;display:block}
+#candleCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+.mem-inner{position:relative;z-index:10;min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mem-big-num{font-family:'Syne',sans-serif;font-size:clamp(3rem,8vw,6rem);font-weight:800;color:var(--rose);display:block;text-align:center;margin:1rem 0}
+.mem-verse{font-family:'Cormorant',serif;font-style:italic;font-size:1.15rem;line-height:2;color:rgba(250,247,242,.5);text-align:center;max-width:560px;margin:0 auto 2rem}
+/* Scrolling names */
+.names-ticker{overflow:hidden;height:36px;position:relative;margin-top:2rem}
+.names-track{display:flex;gap:2rem;white-space:nowrap;animation:nameScroll 30s linear infinite}
+.name-pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:.4rem 1rem;border-radius:20px;font-family:'Cormorant',serif;font-size:.95rem;font-style:italic;color:rgba(250,247,242,.5);white-space:nowrap;flex-shrink:0}
+@keyframes nameScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* Message board */
+.leave-message{margin-top:3rem;max-width:600px;margin-left:auto;margin-right:auto;text-align:center;position:relative;z-index:10}
+.lm-label{font-family:'Syne Mono',monospace;font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.8rem;display:block}
+.lm-input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:1rem 1.2rem;color:var(--cream);font-family:'Cormorant',serif;font-style:italic;font-size:1.05rem;resize:none;height:80px;transition:border .3s;outline:none}
+.lm-input:focus{border-color:rgba(201,115,106,.4)}
+.lm-submit{margin-top:.8rem;padding:.6rem 1.6rem;border-radius:30px;border:1px solid rgba(201,115,106,.4);background:rgba(201,115,106,.12);color:var(--rose);font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.lm-submit:hover{background:rgba(201,115,106,.25);transform:translateY(-2px)}
+.messages-wrap{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;max-height:200px;overflow:hidden}
+.msg-bubble{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:.6rem 1rem;border-radius:12px;font-family:'Cormorant',serif;font-style:italic;font-size:.95rem;color:rgba(250,247,242,.55);animation:bubbleIn .5s ease}
+@keyframes bubbleIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+
+/* ══ WHAT CHANGED ══ */
+#recovery{background:var(--warm);padding:8rem 4rem;overflow:hidden}
+.rec-container{max-width:1280px;margin:0 auto}
+.rec-header{text-align:center;margin-bottom:4rem}
+.rec-header h2{font-family:'Cormorant',serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:300;margin-bottom:.8rem}
+.rec-header h2 em{color:var(--sage);font-style:italic}
+.rec-header p{font-size:1.05rem;font-style:italic;color:var(--mid);line-height:1.8}
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:3rem}
+.rc-card{background:var(--cream);border:1px solid var(--paper);border-radius:16px;padding:2rem;transition:all .4s;cursor:default;position:relative;overflow:hidden}
+.rc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:0 0 16px 16px;transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.rc-card:hover::after{transform:scaleX(1)}
+.rc-card.c-rose::after{background:linear-gradient(to right,var(--rose),var(--gold))}
+.rc-card.c-sage::after{background:linear-gradient(to right,var(--sage),var(--sage-mid))}
+.rc-card.c-slate::after{background:linear-gradient(to right,var(--slate),#8a9aaa)}
+.rc-card:hover{transform:translateY(-5px);box-shadow:0 16px 48px rgba(0,0,0,.09)}
+.rc-icon{font-size:2rem;margin-bottom:1rem;display:block}
+.rc-title{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:.5rem}
+.rc-stat{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--rose);margin-bottom:.3rem;display:block}
+.rc-desc{font-size:.95rem;line-height:1.75;color:var(--mid);font-style:italic}
+
+/* ══ COUNTDOWN ══ */
+
+/* ══ TRIBUTE ══ */
+footer{background:#1a1a20;padding:2.5rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid rgba(255,255,255,.04)}
+.foot-brand{font-family:'Syne Mono',monospace;font-size:.58rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.22)}
+.foot-heart{color:var(--rose);font-size:1.1rem;animation:hb 2s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.foot-links{display:flex;gap:2rem}
+.foot-link{font-family:'Syne Mono',monospace;font-size:.54rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.18);text-decoration:none;transition:color .3s}
+.foot-link:hover{color:rgba(255,255,255,.45)}
+
+@media(max-width:1050px){
+  .hero-layout,.ss-container,.anat-container,.fear-container,.heroes-header{grid-template-columns:1fr}
+  #silence{grid-template-columns:1fr}
+  .silence-art{height:55vw;min-height:300px}
+  .silence-text{padding:3.5rem 2rem}
+  .tl-events{grid-template-columns:repeat(2,1fr)}
+  .heroes-cards{grid-template-columns:1fr}
+  .rec-grid{grid-template-columns:1fr 1fr}
+  nav{padding:1rem 1.5rem}
+  .nav-right{display:none}
+  section,#heroes,#fear,#vaccine,#wavechart,#diary,#recovery,#memorial{padding:6rem 2rem}
+  .tl-strip,#timeline{padding-left:2rem;padding-right:2rem}
+  .vb{grid-template-columns:120px 1fr 60px}
+}
+
+/* ══ GLOBE ══ */
+#globe-sec{background:var(--ink);padding:8rem 4rem;overflow:hidden;position:relative}
+.globe-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.globe-text h2{font-family:'Cormorant',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;color:var(--cream);line-height:1.05;margin-bottom:1.2rem}
+.globe-text h2 em{color:var(--rose);font-style:italic}
+.globe-text p{font-size:1rem;line-height:1.9;color:rgba(250,247,242,.45);font-style:italic;margin-bottom:1rem}
+.globe-info{margin-top:1.5rem;padding:1rem 1.2rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;min-height:60px}
+.globe-info-country{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;color:var(--cream);margin-bottom:.2rem}
+.globe-info-data{font-family:'Syne Mono',monospace;font-size:.6rem;letter-spacing:.2em;color:rgba(255,255,255,.35);text-transform:uppercase}
+#globeCanvas{width:100%;aspect-ratio:1;max-width:440px;margin:0 auto;display:block;cursor:grab}
+
+/* ══ NEWSPAPER ══ */
+#newspaper-sec{background:var(--paper);padding:8rem 4rem;overflow:hidden}
+.np-container{max-width:1000px;margin:0 auto}
+.np-header{text-align:center;margin-bottom:3rem}
+.np-header h2{font-family:'Cormorant',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;margin-bottom:.6rem}
+.np-header h2 em{color:var(--rose);font-style:italic}
+.np-flipper{position:relative;perspective:1200px;height:500px}
+.np-page{position:absolute;inset:0;background:var(--cream);border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.12);padding:2.5rem;transform-origin:left center;transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .4s;backface-visibility:hidden;display:none}
+.np-page.active{display:block}
+.np-page.flipping{animation:pageFlip .8s ease forwards}
+@keyframes pageFlip{0%{transform:rotateY(0)}50%{transform:rotateY(-90deg)}100%{transform:rotateY(0)}}
+.np-masthead{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:800;letter-spacing:.4em;text-transform:uppercase;text-align:center;border-bottom:3px solid var(--ink);border-top:3px solid var(--ink);padding:.4rem 0;margin-bottom:.8rem;color:var(--ink)}
+.np-edition{font-family:'Syne Mono',monospace;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);text-align:center;margin-bottom:1.2rem;display:flex;justify-content:space-between}
+.np-headline{font-family:'Cormorant',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:700;line-height:1.05;margin-bottom:.8rem;color:var(--ink)}
+.np-sub{font-family:'Cormorant',serif;font-style:italic;font-size:1.1rem;color:var(--mid);margin-bottom:1rem;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:.4rem 0}
+.np-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.np-col p{font-family:'Cormorant',serif;font-size:.95rem;line-height:1.85;color:var(--mid);text-align:justify}
+.np-col p+p{margin-top:.8rem}
+.np-nav{display:flex;gap:.8rem;justify-content:center;margin-top:2rem;flex-wrap:wrap}
+.np-btn{padding:.4rem 1.2rem;border-radius:4px;border:1px solid var(--dusk);background:transparent;font-family:'Syne Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;color:var(--mid);transition:all .3s}
+.np-btn.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+/* ══ BALCONY SCENE ══ */
+#balcony-sec{background:var(--charcoal);padding:8rem 4rem;overflow:hidden;position:relative}
+.balcony-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.balcony-text h2{font-family:'Cormorant',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;color:var(--cream);line-height:1.05;margin-bottom:1.2rem}
+.balcony-text h2 em{color:var(--gold);font-style:italic}
+.balcony-text p{font-size:1rem;line-height:1.9;color:rgba(250,247,242,.45);font-style:italic}
+.balcony-art{position:relative;height:420px;background:linear-gradient(180deg,#1a2030 0%,#0d1520 60%,#080d18 100%);border-radius:12px;overflow:hidden}
+.apt-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(40,30,60,.8),transparent 70%)}
+.apt-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:3px}
+.apt-col{display:flex;flex-direction:column;gap:3px}
+.apt-unit{flex:1;background:#111520;border-radius:2px;position:relative;min-height:60px;transition:background .5s}
+.apt-unit.lit{background:#1a1e2a}
+.apt-window{position:absolute;width:12px;height:10px;border-radius:1px;top:8px}
+.apt-window.on{background:rgba(255,220,100,.7);box-shadow:0 0 8px rgba(255,220,100,.3)}
+.apt-window.off{background:rgba(255,255,255,.04)}
+.apt-window:nth-child(1){left:8px}.apt-window:nth-child(2){right:8px}
+.apt-balcony-rail{position:absolute;bottom:0;left:0;right:0;height:14px;background:rgba(255,255,255,.06);border-top:1px solid rgba(255,255,255,.1)}
+.apt-person{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:8px;height:14px;border-radius:4px 4px 0 0;opacity:0;transition:opacity .5s}
+.apt-clap{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:.5rem;opacity:0;animation:clapAnim 1s ease-in-out infinite;color:rgba(255,255,255,.6)}
+@keyframes clapAnim{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.3)}}
+.clap-wave{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,rgba(255,220,100,.4),transparent);animation:clapWave 3s ease-in-out infinite}
+@keyframes clapWave{0%{transform:scaleX(0);opacity:0}50%{transform:scaleX(1);opacity:1}100%{transform:scaleX(0);opacity:0}}
+/* ══ VARIANT TREE ══ */
+#variant-sec{background:var(--cream);padding:8rem 4rem;overflow:hidden}
+.vt-container{max-width:1100px;margin:0 auto}
+.vt-header{text-align:center;margin-bottom:3rem}
+.vt-header h2{font-family:'Cormorant',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;margin-bottom:.6rem}
+.vt-header h2 em{color:var(--rose);font-style:italic}
+#vtCanvas{width:100%;height:400px;display:block}
+/* ══ MASK DEMO ══ */
+#mask-sec{background:var(--warm);padding:8rem 4rem;overflow:hidden}
+.mask-container{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.mask-text h2{font-family:'Cormorant',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;line-height:1.05;margin-bottom:1.2rem}
+.mask-text h2 em{color:var(--sage);font-style:italic}
+.mask-text p{font-size:1rem;line-height:1.9;color:var(--mid);font-style:italic;margin-bottom:1rem}
+.mask-btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem}
+.mask-btn{padding:.5rem 1.2rem;border-radius:20px;border:1px solid var(--dusk);background:transparent;font-family:'Syne Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;color:var(--mid);transition:all .3s}
+.mask-btn.active{background:var(--sage);color:#fff;border-color:var(--sage)}
+#maskCanvas{width:100%;height:340px;display:block;border-radius:12px;background:var(--paper)}
+/* ══ MRNA EXPLAINER ══ */
+#mrna-sec{background:var(--paper);padding:8rem 4rem;overflow:hidden}
+.mrna-container{max-width:1000px;margin:0 auto}
+.mrna-header{text-align:center;margin-bottom:3rem}
+.mrna-header h2{font-family:'Cormorant',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;margin-bottom:.6rem}
+.mrna-header h2 em{color:var(--sage);font-style:italic}
+.mrna-steps{display:flex;flex-direction:column;gap:1rem}
+.mrna-step{display:grid;grid-template-columns:60px 1fr 260px;gap:1.5rem;align-items:center;padding:1.5rem;background:var(--cream);border-radius:14px;border:1px solid var(--paper);transition:all .4s;opacity:0;transform:translateX(-30px)}
+.mrna-step.vis{opacity:1;transform:translateX(0)}
+.mrna-step:hover{border-color:var(--dusk);transform:translateX(4px)}
+.mrna-step-n{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--paper);-webkit-text-stroke:1.5px var(--dusk);line-height:1;text-align:center}
+.mrna-step-body h4{font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:.3rem}
+.mrna-step-body p{font-size:.95rem;line-height:1.7;color:var(--mid);font-style:italic}
+#mrnaCanvas{width:260px;height:80px;display:block}
+
+/* ══ ECONOMY BAR RACE ══ */
+#economy-sec{background:var(--ink);padding:8rem 4rem;overflow:hidden}
+.econ-wrap{max-width:1100px;margin:0 auto}
+.econ-hdr{text-align:center;margin-bottom:3rem}
+.econ-hdr h2{font-family:'Cormorant',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;color:var(--cream);margin-bottom:.6rem}
+.econ-hdr h2 em{color:var(--rose);font-style:italic}
+.econ-hdr p{font-size:.95rem;font-style:italic;color:rgba(250,247,242,.35);line-height:1.8}
+.econ-year{font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;color:rgba(255,255,255,.06);text-align:right;margin-bottom:.5rem;transition:all .4s}
+.econ-bars{display:flex;flex-direction:column;gap:.7rem}
+.econ-bar-row{display:grid;grid-template-columns:120px 1fr 80px;gap:1rem;align-items:center}
+.econ-bar-name{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;color:rgba(255,255,255,.6);letter-spacing:.04em;text-align:right}
+.econ-bar-track{background:rgba(255,255,255,.05);border-radius:4px;height:22px;overflow:hidden;position:relative}
+.econ-bar-fill{height:100%;border-radius:4px;transition:width .6s cubic-bezier(.16,1,.3,1);position:relative;min-width:4px}
+.econ-bar-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15))}
+.econ-bar-val{font-family:'Syne Mono',monospace;font-size:.62rem;color:rgba(255,255,255,.4);letter-spacing:.1em;text-align:left}
+.econ-controls{display:flex;gap:1rem;justify-content:center;margin-top:2rem}
+.econ-btn{padding:.5rem 1.4rem;border-radius:30px;border:1px solid rgba(255,255,255,.15);background:transparent;color:rgba(255,255,255,.5);font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;cursor:pointer;transition:all .3s;letter-spacing:.06em;text-transform:uppercase}
+.econ-btn:hover,.econ-btn.active{background:var(--rose);border-color:var(--rose);color:#fff}
+
+/* ══ AGE RINGS ══ */
+#age-sec{background:var(--warm);padding:8rem 4rem;overflow:hidden}
+.age-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.age-text h2{font-family:'Cormorant',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;line-height:1.05;margin-bottom:1.2rem}
+.age-text h2 em{color:var(--rose);font-style:italic}
+.age-text p{font-size:1rem;line-height:1.9;color:var(--mid);font-style:italic;margin-bottom:.8rem}
+.age-legend{display:flex;flex-direction:column;gap:.6rem;margin-top:1.5rem}
+.age-leg-item{display:flex;align-items:center;gap:.8rem;cursor:pointer;padding:.4rem .6rem;border-radius:8px;transition:background .3s}
+.age-leg-item:hover{background:var(--paper)}
+.age-leg-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.age-leg-label{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;color:var(--ink)}
+.age-leg-pct{font-family:'Syne Mono',monospace;font-size:.6rem;color:var(--rose);margin-left:auto}
+#ageCanvas{width:100%;max-width:400px;aspect-ratio:1;margin:0 auto;display:block}
+
+/* ══ ANXIETY METER ══ */
+#anxiety-sec{background:var(--cream);padding:6rem 4rem;position:relative;overflow:hidden}
+.anx-wrap{max-width:900px;margin:0 auto;text-align:center}
+.anx-wrap h2{font-family:'Cormorant',serif;font-size:clamp(2rem,4.5vw,3.5rem);font-weight:300;margin-bottom:.8rem}
+.anx-wrap h2 em{color:var(--rose);font-style:italic}
+.anx-wrap p{font-size:1rem;font-style:italic;color:var(--mid);line-height:1.8;margin-bottom:2rem}
+.anx-meter-wrap{position:relative;max-width:600px;margin:0 auto}
+.anx-track{height:18px;background:var(--paper);border-radius:9px;overflow:hidden;margin-bottom:1rem}
+.anx-fill{height:100%;border-radius:9px;background:linear-gradient(to right,var(--sage),#e6c04a,var(--rose));width:0;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.anx-labels{display:flex;justify-content:space-between}
+.anx-label{font-family:'Syne Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.anx-value{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:var(--rose);display:block;margin:.8rem 0;transition:color .5s}
+.anx-desc{font-family:'Cormorant',serif;font-style:italic;font-size:1rem;color:var(--mid);min-height:40px;transition:all .5s}
+
+/* ══ EMPTY SCENES ══ */
+#empty-scenes{background:var(--paper);padding:8rem 4rem;overflow:hidden}
+.es-wrap{max-width:1300px;margin:0 auto}
+.es-hdr{text-align:center;margin-bottom:3rem}
+.es-hdr h2{font-family:'Cormorant',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;margin-bottom:.6rem}
+.es-hdr h2 em{color:var(--rose);font-style:italic}
+.es-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.es-scene{position:relative;aspect-ratio:4/3;overflow:hidden;cursor:pointer}
+.es-scene canvas{width:100%;height:100%;display:block}
+.es-scene-label{position:absolute;bottom:0;left:0;right:0;padding:1.5rem 1.2rem 1rem;background:linear-gradient(to top,rgba(0,0,0,.5),transparent);color:#fff;font-family:'Cormorant',serif;font-style:italic;font-size:1.1rem;pointer-events:none}
+.es-scene-sub{display:block;font-family:'Syne Mono',monospace;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;opacity:.5;margin-top:.2rem}
+
+
+/* ══ SUPPLY CHAIN ══ */
+#supply-sec{background:var(--warm);padding:8rem 4rem;overflow:hidden}
+.sup-wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.sup-text h2{font-family:'Cormorant',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;line-height:1.05;margin-bottom:1.2rem}
+.sup-text h2 em{color:var(--rose);font-style:italic}
+.sup-text p{font-size:1rem;line-height:1.9;color:var(--mid);font-style:italic;margin-bottom:.8rem}
+.sup-btn{margin-top:1rem;padding:.6rem 1.6rem;border-radius:30px;border:1px solid var(--dusk);background:transparent;color:var(--mid);font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;transition:all .3s}
+.sup-btn:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+.shelf-wrap{background:var(--paper);border-radius:14px;padding:1.5rem;border:1px solid var(--dusk)}
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin-bottom:1rem;padding:0 .5rem}
+.shelf-item{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;transition:all .5s;position:relative}
+.shelf-item.gone{opacity:0;transform:scale(.5)}
+.shelf-label{font-family:'Syne Mono',monospace;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);text-align:center;margin-bottom:.5rem}
+.shelf-divider{height:6px;background:var(--dusk);border-radius:3px;margin-bottom:1rem}
+
+/* ══ AURORA RIBBONS ══ */
+#aurora-sec{background:var(--ink);padding:8rem 4rem;overflow:hidden;position:relative}
+.aurora-wrap{max-width:1100px;margin:0 auto}
+.aurora-hdr{text-align:center;margin-bottom:3rem;position:relative;z-index:5}
+.aurora-hdr h2{font-family:'Cormorant',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;color:var(--cream);margin-bottom:.6rem}
+.aurora-hdr h2 em{color:var(--rose);font-style:italic}
+.aurora-hdr p{font-size:.95rem;font-style:italic;color:rgba(250,247,242,.35);line-height:1.8}
+#auroraCanvas{width:100%;height:320px;display:block;border-radius:12px}
+.aurora-legend{display:flex;gap:2.5rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap}
+.aleg{display:flex;align-items:center;gap:.5rem;font-family:'Syne Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.aleg-dot{width:10px;height:10px;border-radius:50%}
+
+/* ══ TYPEWRITER REDACTION ══ */
+#redaction-sec{background:var(--cream);padding:8rem 4rem;overflow:hidden}
+.red-wrap{max-width:800px;margin:0 auto;text-align:center}
+.red-wrap h2{font-family:'Cormorant',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;margin-bottom:.8rem}
+.red-wrap h2 em{color:var(--rose);font-style:italic}
+.red-wrap .sub{font-size:1rem;font-style:italic;color:var(--mid);line-height:1.8;margin-bottom:3rem}
+.type-block{background:var(--warm);border:1px solid var(--paper);border-radius:16px;padding:2.5rem;text-align:left;margin-bottom:1.5rem;position:relative}
+.type-text{font-family:'Cormorant',serif;font-size:1.15rem;line-height:2.1;color:var(--ink);min-height:80px}
+.type-cursor{display:inline-block;width:2px;height:1.1em;background:var(--rose);vertical-align:text-bottom;animation:tcBlink .7s step-end infinite;margin-left:1px}
+@keyframes tcBlink{0%,100%{opacity:1}50%{opacity:0}}
+.redact-word{display:inline;background:transparent;border-radius:2px;padding:0 1px;cursor:pointer;transition:background .25s,color .25s}
+.redact-word:hover,.redact-word.revealed{background:var(--ink);color:transparent!important;user-select:none}
+.redact-word.revealed.show{background:rgba(201,115,106,.15);color:var(--rose)!important}
+.type-note{font-family:'Syne Mono',monospace;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);text-align:center;margin-top:1rem}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Covid-19 · Memorial</div>
+  <div class="nav-right">
+    <a href="#globe-sec" class="nav-link">World</a>
+    <a href="#wavechart" class="nav-link">Waves</a>
+    <a href="#timeline" class="nav-link">Timeline</a>
+    <a href="#heroes" class="nav-link">Heroes</a>
+    <a href="#vaccine" class="nav-link">Vaccines</a>
+    <a href="#memorial" class="nav-link">Memorial</a>
+    <span class="nav-pill">2019 – 2023</span>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div style="position:absolute;inset:0;overflow:hidden">
+    <div class="geo-circle-1"></div><div class="geo-circle-2"></div>
+  </div>
+  <div id="floatCells" style="position:absolute;inset:0;pointer-events:none"></div>
+  <div class="hero-layout">
+    <div>
+      <div class="hero-tag"><div class="hero-tag-line"></div><span>A Global Pandemic · 2019 – 2023</span></div>
+      <h1 class="hero-h1">
+        <span class="line">The World</span>
+        <span class="line">Stood Still</span>
+        <span class="line">Together.</span>
+      </h1>
+      <div class="hero-divider"></div>
+      <p class="hero-body">An invisible enemy swept across 190 nations, claiming seven million lives and changing humanity forever. A story of suffering — and extraordinary courage.</p>
+      <div class="hero-stats">
+        <div class="hstat"><span class="hstat-n">700M+</span><span class="hstat-l">Total Infected</span></div>
+        <div class="hstat"><span class="hstat-n">7M+</span><span class="hstat-l">Lives Taken</span></div>
+        <div class="hstat"><span class="hstat-n">190+</span><span class="hstat-l">Countries Hit</span></div>
+        <div class="hstat"><span class="hstat-n">13B+</span><span class="hstat-l">Vaccines Given</span></div>
+      </div>
+    </div>
+    <div class="hero-right"><canvas id="virusCanvas"></canvas></div>
+  </div>
+  <div class="scroll-cue"><div class="scroll-line"></div><span>Scroll to Explore</span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Wuhan</span><span class="dot">·</span><span>Milan</span><span class="dot">·</span><span>New York</span><span class="dot">·</span><span>Mumbai</span><span class="dot">·</span><span>São Paulo</span><span class="dot">·</span><span>London</span><span class="dot">·</span><span>Tehran</span><span class="dot">·</span><span>Nairobi</span><span class="dot">·</span><span>Jakarta</span><span class="dot">·</span><span>Moscow</span><span class="dot">·</span><span>Madrid</span><span class="dot">·</span><span>Seoul</span><span class="dot">·</span><span>Cairo</span><span class="dot">·</span><span>Buenos Aires</span><span class="dot">·</span>
+    <span>Wuhan</span><span class="dot">·</span><span>Milan</span><span class="dot">·</span><span>New York</span><span class="dot">·</span><span>Mumbai</span><span class="dot">·</span><span>São Paulo</span><span class="dot">·</span><span>London</span><span class="dot">·</span><span>Tehran</span><span class="dot">·</span><span>Nairobi</span><span class="dot">·</span><span>Jakarta</span><span class="dot">·</span><span>Moscow</span><span class="dot">·</span><span>Madrid</span><span class="dot">·</span><span>Seoul</span><span class="dot">·</span><span>Cairo</span><span class="dot">·</span><span>Buenos Aires</span><span class="dot">·</span>
+  </div>
+</div>
+
+<section id="globe-sec">
+  <div class="globe-wrap">
+    <div class="globe-text rev-l">
+      <div class="sec-tag" style="--before-bg:var(--rose)"><span style="color:var(--rose)">The Global Spread</span></div>
+      <h2>A virus that<br><em>knew no borders.</em></h2>
+      <p>From one market in Wuhan — to every corner of the Earth in 90 days. Hover over the globe to see each nation hit.</p>
+      <div class="globe-info">
+        <div class="globe-info-country" id="globe-country">Hover the globe to explore</div>
+        <div class="globe-info-data" id="globe-data">190+ countries affected</div>
+      </div>
+    </div>
+    <div class="rev-r"><canvas id="globeCanvas"></canvas></div>
+  </div>
+</section>
+
+
+
+<!-- ══ WORLD MAP ══ -->
+
+
+<!-- ══ WAVE CHART ══ -->
+<section id="wavechart">
+  <div class="wc-container">
+    <div class="wc-header rev">
+      <div class="sec-tag center"><span>Chapter 02 · The Waves</span></div>
+      <h2>Waves of <em>Infection</em></h2>
+      <p>Each wave more devastating than the last — until vaccines turned the tide.</p>
+    </div>
+    <div class="chart-wrap rev">
+      <canvas id="waveCanvas"></canvas>
+      <div class="wave-labels">
+        <span class="wl">Jan 2020</span><span class="wl">Jul 2020</span>
+        <span class="wl">Jan 2021</span><span class="wl">Jul 2021</span>
+        <span class="wl">Jan 2022</span><span class="wl">Dec 2022</span>
+      </div>
+      <div class="variant-chips">
+        <div class="vc-chip alpha">Alpha Variant</div>
+        <div class="vc-chip delta">Delta Variant</div>
+        <div class="vc-chip omicron">Omicron Variant</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══ SILENCE ══ -->
+<section id="silence">
+  <div class="silence-art" id="silenceArt">
+    <div class="sky-day"></div>
+    <div id="cloudLayer"></div>
+    <div class="bld-layer" id="bldLayer"></div>
+    <div class="park-elm"><div class="bench-seat"></div><div class="bench-legs"><div class="bench-leg-el"></div><div class="bench-leg-el"></div></div></div>
+    <div class="lamp-post"></div>
+    <div class="pigeon"><div class="pigeon-body"><div class="pigeon-head"></div></div></div>
+    <div class="road-scene"><div class="road-base"></div><div class="road-mid-line"></div><div class="road-shoulder-l"></div><div class="road-shoulder-r"></div><div class="road-mist"></div></div>
+  </div>
+  <div class="silence-text">
+    <div class="sec-tag rev-l"><span>Chapter 03 · The Silence</span></div>
+    <h2 class="rev-l">Cities fell<br><em>eerily quiet.</em></h2>
+    <p class="rev">The Grand Bazaar locked its doors for the first time in 600 years. Venice's canals ran clear. Times Square stood empty.</p>
+    <p class="rev">In 72 hours, the world's most vibrant cities became mausoleums.</p>
+    <div class="pull-quote rev">
+      <p>"We had food for maybe four days. My children kept asking when school would restart. I had no answer."</p>
+      <cite>— Parent, Wuhan, January 2020</cite>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- EMPTY SCENES -->
+<section id="empty-scenes">
+  <div class="es-wrap">
+    <div class="es-hdr rev">
+      <div class="sec-tag center"><span>The Silence</span></div>
+      <h2>Places that held<br><em>millions — emptied.</em></h2>
+    </div>
+    <div class="es-grid">
+      <div class="es-scene rev-l"><canvas id="sc-classroom"></canvas><div class="es-scene-label">Empty Classroom<span class="es-scene-sub">1.5 billion students displaced</span></div></div>
+      <div class="es-scene rev"><canvas id="sc-stadium"></canvas><div class="es-scene-label">Silent Stadium<span class="es-scene-sub">All sport suspended globally</span></div></div>
+      <div class="es-scene rev-r"><canvas id="sc-airport"></canvas><div class="es-scene-label">Grounded Airport<span class="es-scene-sub">96% of flights cancelled</span></div></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══ FEAR ══ -->
+<section id="fear">
+  <div class="fbg1"></div><div class="fbg2"></div>
+  <div class="fear-container">
+    <div class="fear-left">
+      <div class="sec-tag rev-l"><span>Chapter 04 · The Fear</span></div>
+      <h2 class="rev-l">Fear of every<br><em>breath.</em></h2>
+      <p class="rev">Touch became dangerous. A hug could kill a grandparent. Doctors wrapped themselves in plastic for 20-hour shifts.</p>
+      <p class="rev">The world had never known fear quite like this — intimate, invisible, everywhere.</p>
+      <div class="fear-counter rev">
+        <span class="fear-counter-n" id="deathCount">0</span>
+        <span class="fear-counter-l">Confirmed Deaths Worldwide</span>
+      </div>
+    </div>
+    <div class="fear-items rev-r">
+      <div class="fi"><div class="fi-num">01</div><div class="fi-body"><h4>Hospitals Overwhelmed</h4><p>Italy set up field hospitals in car parks. New York used refrigerated trucks as morgues.</p><span class="fi-tag t-red">Health System</span></div></div>
+      <div class="fi"><div class="fi-num">02</div><div class="fi-body"><h4>Dying Alone</h4><p>People passed away with only a nurse's gloved hand — their final moments behind glass and PPE.</p><span class="fi-tag t-red">Human Cost</span></div></div>
+      <div class="fi"><div class="fi-num">03</div><div class="fi-body"><h4>Mental Health Crisis</h4><p>Global anxiety surged 25% in one year. Children lost developmental years to isolation.</p><span class="fi-tag t-gold">Wellbeing</span></div></div>
+      <div class="fi"><div class="fi-num">04</div><div class="fi-body"><h4>Economic Collapse</h4><p>100 million fell into poverty within 12 months. Entire livelihoods vanished overnight.</p><span class="fi-tag t-sage">Economy</span></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ICU MONITOR -->
+<section id="icu-section">
+  <div class="icu-wrap">
+    <div class="sec-tag center rev"><span>ICU Reality</span></div>
+    <span class="icu-lbl">Patient Monitor — Ward 7 · City General Hospital</span>
+    <canvas id="icu-canvas"></canvas>
+    <div class="icu-stats">
+      <div class="icu-stat"><span class="icu-stat-n c-red" id="icu-hr">--</span><span class="icu-stat-l">Heart Rate</span></div>
+      <div class="icu-stat"><span class="icu-stat-n c-amber" id="icu-bp">--/--</span><span class="icu-stat-l">Blood Pressure</span></div>
+      <div class="icu-stat"><span class="icu-stat-n c-green" id="icu-o2" style="color:var(--sage-mid)">--%</span><span class="icu-stat-l">SpO2</span></div>
+      <div class="icu-stat"><span class="icu-stat-n c-amber" id="icu-temp">--</span><span class="icu-stat-l">Temperature</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- O2 METER -->
+<section id="o2-section">
+  <div class="o2-grid">
+    <div class="o2-text rev-l">
+      <div class="sec-tag"><span>Oxygen Crisis</span></div>
+      <h2>When oxygen <em>ran out.</em></h2>
+      <p>In India, Brazil, Italy — hospitals ran out of oxygen. Patients suffocated while families queued outside with cylinders. Below 94% is a medical emergency.</p>
+    </div>
+    <div class="o2-dial rev-r">
+      <canvas id="o2Canvas"></canvas>
+      <span class="o2-reading" id="o2-val">98</span>
+      <span class="o2-unit">SpO2 % — Blood Oxygen</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ISOLATION -->
+
+<!-- 7M DOTS -->
+<section id="dots-sec">
+  <div class="dots-hdr rev">
+    <div class="sec-tag center"><span>The Scale</span></div>
+    <h2>Every dot is <em>one life.</em></h2>
+    <p>This canvas holds 7,000 dots. Each represents 1,000 people who died. Move your mouse over them.</p>
+  </div>
+  <canvas id="dots-canvas"></canvas>
+  <div class="dots-ctr rev">
+    <span class="dots-ctr-n" id="dots-shown">0</span>
+    <span class="dots-ctr-l">lives represented — 1 dot = 1,000 people</span>
+  </div>
+</section>
+
+
+
+<!-- ══ SPREAD SIMULATOR ══ -->
+
+
+<!-- ══ VIRUS ANATOMY ══ -->
+
+
+<!-- ══ TIMELINE ══ -->
+<section id="timeline">
+  <div class="tl-wave"></div>
+  <div class="tl-header">
+    <div class="sec-tag center rev"><span>Chapter 05 · Timeline</span></div>
+    <h2 class="rev">How It <em>Unfolded</em></h2>
+    <p class="rev">From one city's strange pneumonia — to a catastrophe that rewrote history.</p>
+  </div>
+  <div class="tl-strip rev">
+    <div class="tl-line"></div><div class="tl-line-fill" id="tlFill"></div>
+    <div class="tl-events">
+      <div class="tl-ev"><div class="tl-ev-year">Dec 2019</div><div class="tl-ev-title">First Cases</div><p class="tl-ev-desc">Novel coronavirus identified in Wuhan. The world is not yet watching.</p><span class="tl-badge b-red">Origin</span></div>
+      <div class="tl-ev"><div class="tl-ev-year">Jan 2020</div><div class="tl-ev-title">WHO Alert</div><p class="tl-ev-desc">Global health emergency declared. Cases spread to 5 countries in days.</p><span class="tl-badge b-red">Alert</span></div>
+      <div class="tl-ev"><div class="tl-ev-year">Mar 2020</div><div class="tl-ev-title">World Locks Down</div><p class="tl-ev-desc">100+ nations close borders. Billions ordered to stay home.</p><span class="tl-badge b-red">Pandemic</span></div>
+      <div class="tl-ev"><div class="tl-ev-year">2020–21</div><div class="tl-ev-title">Waves of Death</div><p class="tl-ev-desc">Delta surges. ICUs overflow. Millions perish globally.</p><span class="tl-badge b-red">Crisis</span></div>
+      <div class="tl-ev"><div class="tl-ev-year">Dec 2020</div><div class="tl-ev-title">Vaccines Arrive</div><p class="tl-ev-desc">In record time, safe vaccines approved. 13 billion doses follow.</p><span class="tl-badge b-sage">Hope</span></div>
+      <div class="tl-ev"><div class="tl-ev-year">2022–23</div><div class="tl-ev-title">World Reopens</div><p class="tl-ev-desc">Restrictions lift. The world recovers — scarred but alive.</p><span class="tl-badge b-gold">Recovery</span></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ══ NEWSPAPER FRONT PAGES ══ -->
+<section id="newspaper-sec">
+  <div class="np-container">
+    <div class="np-header rev">
+      <div class="sec-tag center"><span>Front Pages</span></div>
+      <h2>History as it<br><em>was printed.</em></h2>
+      <p>The days the world changed — as they appeared on newspaper front pages.</p>
+    </div>
+    <div class="np-flipper rev" id="np-flipper"></div>
+    <div class="np-nav rev" id="np-nav"></div>
+  </div>
+</section>
+
+
+
+<!-- AGE RINGS -->
+<section id="age-sec">
+  <div class="age-wrap">
+    <div class="rev-l">
+      <div class="sec-tag"><span>Who Was Affected</span></div>
+      <h2>Age was the<br><em>greatest risk factor.</em></h2>
+      <p>COVID-19 killed people of all ages — but the elderly faced catastrophically higher mortality rates. Over 80% of deaths worldwide were in people aged 60 and above.</p>
+      <div class="age-legend" id="age-legend"></div>
+    </div>
+    <div class="rev-r"><canvas id="ageCanvas"></canvas></div>
+  </div>
+</section>
+
+
+
+<!-- SCROLLJACK -->
+
+<!-- ══ SPINNING GLOBE ══ -->
+
+<!-- ECONOMY BAR RACE -->
+<section id="economy-sec">
+  <div class="econ-wrap">
+    <div class="econ-hdr rev">
+      <div class="sec-tag center" style="justify-content:center"><span style="color:var(--rose)">Economic Devastation</span></div>
+      <h2 style="color:var(--cream)">The economy<br><em>in freefall.</em></h2>
+      <p>GDP loss by country across the pandemic years. Watch the devastation unfold quarter by quarter.</p>
+    </div>
+    <div class="econ-year rev" id="econ-year">2020</div>
+    <div class="econ-bars rev" id="econ-bars"></div>
+    <div class="econ-controls rev">
+      <button class="econ-btn active" id="econ-play">&#9654; Play</button>
+      <button class="econ-btn" id="econ-reset">&#8635; Reset</button>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- AURORA RIBBONS -->
+<section id="aurora-sec">
+  <div class="aurora-wrap">
+    <div class="aurora-hdr rev">
+      <div class="sec-tag center" style="justify-content:center"><span style="color:var(--rose)">The Data Flow</span></div>
+      <h2 style="color:var(--cream)">Three rivers of<br><em>data.</em></h2>
+      <p>Cases, deaths and recoveries — weaving together over time. The red river swells. Then green begins to rise.</p>
+    </div>
+    <canvas id="auroraCanvas" class="rev"></canvas>
+    <div class="aurora-legend rev">
+      <div class="aleg"><div class="aleg-dot" style="background:rgba(201,115,106,.8)"></div>Confirmed Cases</div>
+      <div class="aleg"><div class="aleg-dot" style="background:rgba(148,61,53,.8)"></div>Deaths</div>
+      <div class="aleg"><div class="aleg-dot" style="background:rgba(122,158,142,.8)"></div>Recoveries</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- TYPEWRITER REDACTION -->
+<section id="redaction-sec">
+  <div class="red-wrap">
+    <div class="sec-tag center rev"><span>What They Said</span></div>
+    <h2 class="rev">Official statements.<br><em>Unredacted.</em></h2>
+    <p class="sub rev">Hover over the black bars to reveal what was really happening beneath the official messaging.</p>
+    <div id="redaction-blocks" class="rev"></div>
+    <p class="type-note rev">Hover redacted words to reveal the truth beneath</p>
+  </div>
+</section>
+
+
+
+<!-- ══ VARIANT TREE ══ -->
+<section id="variant-sec">
+  <div class="vt-container">
+    <div class="vt-header rev">
+      <div class="sec-tag center"><span>Mutation History</span></div>
+      <h2>How the virus<br><em>evolved.</em></h2>
+      <p>SARS-CoV-2 mutated relentlessly. Each variant more transmissible, more evasive than the last.</p>
+    </div>
+    <canvas id="vtCanvas" class="rev"></canvas>
+  </div>
+</section>
+
+
+
+<!-- ══ MASK DEMO ══ -->
+<section id="mask-sec">
+  <div class="mask-container">
+    <div class="mask-text rev-l">
+      <div class="sec-tag"><span>The Science of Masks</span></div>
+      <h2>How masks<br><em>saved lives.</em></h2>
+      <p>Different masks stop different amounts of viral droplets. Watch the particles in real time.</p>
+      <div class="mask-btns">
+        <button class="mask-btn active" data-mask="none">No Mask</button>
+        <button class="mask-btn" data-mask="cloth">Cloth Mask</button>
+        <button class="mask-btn" data-mask="surgical">Surgical</button>
+        <button class="mask-btn" data-mask="n95">N95</button>
+      </div>
+    </div>
+    <canvas id="maskCanvas" class="rev-r"></canvas>
+  </div>
+</section>
+
+
+
+<!-- ══ MRNA EXPLAINER ══ -->
+<section id="mrna-sec">
+  <div class="mrna-container">
+    <div class="mrna-header rev">
+      <div class="sec-tag center"><span>The Science That Saved Us</span></div>
+      <h2>How mRNA vaccines<br><em>work.</em></h2>
+      <p>The most important scientific breakthrough in a generation — explained step by step.</p>
+    </div>
+    <div class="mrna-steps" id="mrna-steps"></div>
+  </div>
+</section>
+
+
+
+<!-- ══ VACCINE RACE ══ -->
+<section id="vaccine">
+  <div class="vax-container">
+    <div class="vax-header">
+      <div class="sec-tag center rev"><span>Chapter 06 · The Vaccine Race</span></div>
+      <h2 class="rev">The fastest vaccine<br>in <em>human history.</em></h2>
+      <p class="rev">COVID-19 vaccines were developed in 11 months. Compare that to vaccines before it.</p>
+    </div>
+    <div class="vax-bars" id="vaxBars">
+      <div class="vb covid rev"><span class="vb-name">COVID-19</span><div class="vb-track"><div class="vb-fill" data-pct="2"></div></div><span class="vb-days">11 months</span></div>
+      <div class="vb flu rev"><span class="vb-name">Flu Vaccine</span><div class="vb-track"><div class="vb-fill" data-pct="15"></div></div><span class="vb-days">~6 years</span></div>
+      <div class="vb polio rev"><span class="vb-name">Polio</span><div class="vb-track"><div class="vb-fill" data-pct="45"></div></div><span class="vb-days">~20 years</span></div>
+      <div class="vb smallpox rev"><span class="vb-name">Smallpox</span><div class="vb-track"><div class="vb-fill" data-pct="100"></div></div><span class="vb-days">~47 years</span></div>
+    </div>
+    <p class="vax-note rev">Bars show relative development time. COVID vaccine used breakthrough mRNA technology and unprecedented global funding.</p>
+  </div>
+</section>
+
+
+
+<!-- ══ DIARY ══ -->
+<section id="diary">
+  <div class="diary-container">
+    <div class="diary-header">
+      <div class="sec-tag center rev"><span>Chapter 07 · A Doctor's Diary</span></div>
+      <h2 class="rev">From the <em>frontlines.</em></h2>
+      <p class="rev">A fictional diary based on real accounts from healthcare workers during the pandemic's darkest days.</p>
+    </div>
+    <div class="diary-book rev">
+      <div class="diary-tabs">
+        <button class="diary-tab active" data-page="0">Day 1</button>
+        <button class="diary-tab" data-page="1">Week 2</button>
+        <button class="diary-tab" data-page="2">Month 3</button>
+        <button class="diary-tab" data-page="3">Month 8</button>
+        <button class="diary-tab" data-page="4">Today</button>
+      </div>
+      <div class="diary-page active" data-page="0">
+        <div class="diary-date">March 12, 2020 — Day One of Emergency Protocol</div>
+        <div class="diary-entry">
+          <p>They told us this morning. <span class="highlight">The hospital is now a COVID ward.</span> All elective procedures cancelled. I put on a mask for the first time in ten years of practice — not in surgery, but just walking the corridor.</p>
+          <p>I don't know what's coming. None of us do. The nurses are quiet. That scares me more than anything.</p>
+        </div>
+        <div class="diary-signature">Dr. A. Mehta · General Medicine · City Hospital</div>
+      </div>
+      <div class="diary-page" data-page="1">
+        <div class="diary-date">March 27, 2020 — Week Two</div>
+        <div class="diary-entry">
+          <p>We ran out of <span class="highlight">N95 masks yesterday.</span> We are reusing surgical masks. Some of my colleagues are making shields from plastic folders and staples. This isn't medicine — it's improvisation.</p>
+          <p>A man in his 50s died this afternoon. I held a phone to the glass of his door so his wife could say goodbye. She kept saying his name. He couldn't hear her.</p>
+        </div>
+        <div class="diary-signature">Dr. A. Mehta · General Medicine · City Hospital</div>
+      </div>
+      <div class="diary-page" data-page="2">
+        <div class="diary-date">June 3, 2020 — Month Three</div>
+        <div class="diary-entry">
+          <p>Three of my colleagues have tested positive. One is in ICU. We don't talk about it. We just <span class="highlight">put on our plastic suits and keep going.</span></p>
+          <p>I haven't hugged my daughter in 11 weeks. She stands at the window when I come home and we wave through the glass. She drew me a picture — a doctor with a cape. I put it on my locker.</p>
+        </div>
+        <div class="diary-signature">Dr. A. Mehta · General Medicine · City Hospital</div>
+      </div>
+      <div class="diary-page" data-page="3">
+        <div class="diary-date">November 18, 2020 — Month Eight</div>
+        <div class="diary-entry">
+          <p>The second wave is worse than the first. We knew it was coming. Nobody believed us. <span class="highlight">The ICU is full. We are making decisions no doctor should ever make</span> — who gets the last ventilator.</p>
+          <p>But today — a vaccine. It works. 90% effective. I cried in the staff room for the first time. So did everyone else.</p>
+        </div>
+        <div class="diary-signature">Dr. A. Mehta · General Medicine · City Hospital</div>
+      </div>
+      <div class="diary-page" data-page="4">
+        <div class="diary-date">Today — Looking Back</div>
+        <div class="diary-entry">
+          <p>I am still here. Many of my patients are not. Many of my colleagues carry wounds that won't show on an X-ray — <span class="highlight">the kind that live behind the eyes.</span></p>
+          <p>I think about that man at the glass door sometimes. I think about his wife saying his name. I think we must never forget what happened here. Not so it breaks us — but so it changes us.</p>
+        </div>
+        <div class="diary-signature">Dr. A. Mehta · General Medicine · City Hospital</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══ HEROES ══ -->
+<section id="heroes">
+  <div class="heroes-header">
+    <div class="rev-l"><div class="sec-tag"><span>Chapter 08 · The Heroes</span></div><h2>Those who never<br><em>flinched.</em></h2></div>
+    <p class="rev-r">When the world retreated behind locked doors, they walked toward the danger every single day.</p>
+  </div>
+  <div class="heroes-cards">
+    <div class="hc rev-l">
+      <div class="hc-art doc-art"></div>
+      <div class="hc-particles" id="dp"></div>
+      <div class="fig-scene"><div class="doc-glow"></div><div class="fig fig-doc"><div class="fig-head"></div><div class="fig-torso"><div class="fig-arms"></div></div><div class="fig-legs-wrap"><div class="fig-leg-el"></div><div class="fig-leg-el"></div></div></div></div>
+      <div class="hc-label"><h3>Doctors</h3><p>Saving lives with no resources</p><div class="hc-quote">"We ran out of equipment. We never ran out of care."</div></div>
+    </div>
+    <div class="hc rev">
+      <div class="hc-art pol-art"></div>
+      <div class="hc-particles" id="pp"></div>
+      <div class="fig-scene"><div class="pol-glow"></div><div class="fig fig-pol"><div class="fig-head"></div><div class="fig-torso"><div class="fig-arms"></div></div><div class="fig-legs-wrap"><div class="fig-leg-el"></div><div class="fig-leg-el"></div></div></div></div>
+      <div class="hc-label"><h3>Police & Forces</h3><p>Keeping order through chaos</p><div class="hc-quote">"Our duty didn't pause. Neither did we."</div></div>
+    </div>
+    <div class="hc rev-r">
+      <div class="hc-art nur-art"></div>
+      <div class="hc-particles" id="np"></div>
+      <div class="fig-scene"><div class="nur-glow"></div><div class="fig fig-nur"><div class="fig-head"></div><div class="fig-torso"><div class="fig-arms"></div></div><div class="fig-legs-wrap"><div class="fig-leg-el"></div><div class="fig-leg-el"></div></div></div></div>
+      <div class="hc-label"><h3>Nurses & Paramedics</h3><p>Compassion at the frontlines</p><div class="hc-quote">"We held their hands when families couldn't."</div></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══ BALCONY SOLIDARITY ══ -->
+<section id="balcony-sec">
+  <div class="balcony-wrap">
+    <div class="balcony-text rev-l">
+      <div class="sec-tag" style="--c:var(--gold)"><span style="color:var(--gold)">Solidarity</span></div>
+      <h2>When the world clapped<br><em>together.</em></h2>
+      <p>Every evening at 8pm, across Italy, Spain, France, India and beyond — people stepped onto their balconies and applauded their healthcare workers. Strangers connected through sound.</p>
+    </div>
+    <div class="rev-r">
+      <div class="balcony-art" id="balcony-art">
+        <div class="apt-sky"></div>
+        <div class="apt-grid" id="apt-grid"></div>
+        <div class="clap-wave"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- SUPPLY CHAIN SHELF -->
+<section id="supply-sec">
+  <div class="sup-wrap">
+    <div class="sup-text rev-l">
+      <div class="sec-tag"><span>Supply Chain Crisis</span></div>
+      <h2>The shelves<br><em>went empty.</em></h2>
+      <p>Panic buying stripped supermarkets bare within hours. Toilet paper, hand sanitiser, masks, paracetamol — gone. Supply chains built over decades collapsed in days.</p>
+      <button class="sup-btn" id="sup-btn">&#9654; Watch It Empty</button>
+    </div>
+    <div class="rev-r">
+      <div class="shelf-wrap">
+        <div class="shelf-label">Supermarket — March 13, 2020</div>
+        <div id="shelves"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ANXIETY METER -->
+<section id="anxiety-sec">
+  <div class="anx-wrap">
+    <div class="sec-tag center rev"><span>The Mental Toll</span></div>
+    <h2 class="rev">Global <em>anxiety</em> in numbers.</h2>
+    <p class="rev">Scroll through the timeline and watch the world's mental health deteriorate — then slowly recover.</p>
+    <div class="anx-meter-wrap rev">
+      <div class="anx-track"><div class="anx-fill" id="anx-fill"></div></div>
+      <div class="anx-labels"><span class="anx-label">Calm</span><span class="anx-label">Crisis</span></div>
+      <span class="anx-value" id="anx-val">12%</span>
+      <p class="anx-desc" id="anx-desc">Pre-pandemic baseline anxiety rate worldwide.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══ WHAT CHANGED ══ -->
+<section id="recovery">
+  <div class="rec-container">
+    <div class="rec-header">
+      <div class="sec-tag center rev"><span>Chapter 09 · What Changed Forever</span></div>
+      <h2 class="rev">A world <em>transformed.</em></h2>
+      <p class="rev">Some changes were forced. Others were discovered. The world that emerged from the pandemic was not the same one that entered it.</p>
+    </div>
+    <div class="rec-grid">
+      <div class="rc-card c-rose rev"><span class="rc-icon">💻</span><div class="rc-title">Remote Work</div><span class="rc-stat">70%</span><p class="rc-desc">of office workers went fully remote. Many never returned. Cities, commutes, and office culture changed permanently.</p></div>
+      <div class="rc-card c-sage rev"><span class="rc-icon">🏥</span><div class="rc-title">Telemedicine</div><span class="rc-stat">38×</span><p class="rc-desc">surge in telehealth usage. Patients discovered they could see doctors without leaving home. The model stuck.</p></div>
+      <div class="rc-card c-slate rev"><span class="rc-icon">🛒</span><div class="rc-title">E-Commerce</div><span class="rc-stat">+44%</span><p class="rc-desc">growth in online shopping in 2020 alone. Grocery delivery, pharmacy apps, and digital retail became essential.</p></div>
+      <div class="rc-card c-rose rev"><span class="rc-icon">🎓</span><div class="rc-title">Education</div><span class="rc-stat">1.5B</span><p class="rc-desc">students out of school at peak. Online learning tools became global infrastructure almost overnight.</p></div>
+      <div class="rc-card c-sage rev"><span class="rc-icon">🧬</span><div class="rc-title">mRNA Science</div><span class="rc-stat">∞</span><p class="rc-desc">The mRNA platform behind COVID vaccines is now being applied to cancer, HIV, and other diseases. A revolution began.</p></div>
+      <div class="rc-card c-slate rev"><span class="rc-icon">🌍</span><div class="rc-title">Mental Health</div><span class="rc-stat">+25%</span><p class="rc-desc">rise in anxiety and depression triggered a global conversation about mental wellbeing that continues today.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══ PARTICLE EXPLOSION ══ -->
+
+
+
+<section id="sj-sec">
+  <div class="sj-walls"><div id="sj-t"></div><div id="sj-b"></div><div id="sj-l"></div><div id="sj-r"></div></div>
+  <div class="sj-inner">
+    <div class="sec-tag center rev"><span>Feel It</span></div>
+    <h2>Nowhere to go.<br>This is what <em>lockdown</em> felt like.</h2>
+    <span class="sj-num" id="sj-num">0</span>
+    <p>Days of isolation. No school. No work. No touch. The walls closed in.</p>
+    <span class="sj-sub">Scroll to break free</span>
+  </div>
+</section>
+
+
+
+<!-- ══ COUNTDOWN ══ -->
+
+
+<!-- ══ MEMORIAL ══ -->
+<section id="memorial" style="position:relative;min-height:80vh">
+  <div class="mem-wave"></div>
+  <canvas id="candleCanvas"></canvas>
+  <div style="position:relative;z-index:10;padding:8rem 4rem">
+    <div class="mem-container">
+      <div class="mem-header">
+        <div class="sec-tag center rev"><span>Chapter 10 · In Memoriam</span></div>
+        <h2 class="rev">We <em>Remember.</em></h2>
+        <p class="rev">Light a candle for those who were lost.</p>
+      </div>
+      <div class="candle-interact rev">
+        <button class="ci-btn" id="lightBtn">🕯 Light a Candle</button>
+        <span class="ci-count" id="candleCount">0 candles lit</span>
+      </div>
+      <div class="mem-inner">
+        <span class="mem-big-num rev" id="bigCount">7,000,000+</span>
+        <p class="mem-verse rev">Every number was a person.<br>Every person had a name, a face, a family.<br>We carry them with us — always.</p>
+        <div class="names-ticker rev">
+          <div class="names-track" id="namesTrack"></div>
+        </div>
+      </div>
+      <div class="leave-message rev">
+        <span class="lm-label">Leave a message of remembrance</span>
+        <textarea class="lm-input" id="msgInput" placeholder="Write a memory, a tribute, or a name you're honouring..."></textarea>
+        <button class="lm-submit" id="msgSubmit">Post Tribute</button>
+        <div class="messages-wrap" id="msgsWrap"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="foot-brand">Covid-19 · A World Remembers · A Tribute</div>
+  <div class="foot-heart">&#x2665;</div>
+  <div class="foot-links"><a href="#hero" class="foot-link">Back to Top</a><a href="#memorial" class="foot-link">Memorial</a></div>
+</footer>
+<!-- INTRO SCREEN -->
+<div id="intro-screen">
+  <canvas id="ecg-canvas"></canvas>
+  <div class="intro-label">Loading — A World Remembers</div>
+  <div class="intro-date" id="intro-date">December 1, 2019 — Wuhan, China</div>
+</div>
+<!-- EMERGENCY BAR -->
+<div id="emg-bar">
+  <div class="emg-dot"></div>
+  <span class="emg-txt">Breaking — WHO declares global pandemic — March 11, 2020</span>
+  <span class="emg-dt">21:00 UTC</span>
+  <button class="emg-x" id="emg-x">&#x2715;</button>
+</div>
+<div id="page-fog"></div>
+<div id="crack-overlay"><canvas id="crack-canvas"></canvas></div>
+<button id="snd-btn" title="Toggle sound">&#x1F507;</button>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+// ── UTILS
+const el = id => document.getElementById(id);
+const qs = sel => document.querySelector(sel);
+const qsa = sel => document.querySelectorAll(sel);
+function getCtx(id) {
+  const c = el(id); if (!c) return null;
+  return { c, x: c.getContext('2d') };
+}
+function onVisible(element, cb, threshold = 0.15) {
+  if (!element) return;
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { cb(); obs.disconnect(); }
+  }, { threshold });
+  obs.observe(element);
+}
+function revealOnScroll() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const sibs = [...e.target.parentElement.querySelectorAll(':scope>.rev,:scope>.rev-l,:scope>.rev-r')];
+        const idx = sibs.indexOf(e.target);
+        setTimeout(() => e.target.classList.add('v'), Math.max(0, idx) * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  qsa('.rev,.rev-l,.rev-r,.tl-ev').forEach(e => obs.observe(e));
+}
+
+// ── CURSOR
+const curEl = el('cur'), cur2El = el('cur2');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  if (curEl) { curEl.style.left = mx + 'px'; curEl.style.top = my + 'px'; }
+});
+(function animCur() {
+  rx += (mx - rx) * .1; ry += (my - ry) * .1;
+  if (cur2El) { cur2El.style.left = rx + 'px'; cur2El.style.top = ry + 'px'; }
+  requestAnimationFrame(animCur);
+})();
+
+// ── VIRUS TRAIL
+let lastTrail = 0;
+document.addEventListener('mousemove', e => {
+  if (Date.now() - lastTrail < 80) return;
+  lastTrail = Date.now();
+  const t = document.createElement('div');
+  t.className = 'v-trail';
+  const s = Math.random() * 18 + 10;
+  t.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX}px;top:${e.clientY}px`;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 900);
+});
+
+// ── PAGE FOG
+const fogEl = el('page-fog');
+if (fogEl) {
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    fogEl.style.opacity = pct > .3 ? Math.min((pct - .3) * 1.5, .5) : '0';
+  }, { passive: true });
+}
+
+// ── FLOATING CELLS (hero bg)
+const fcEl = el('floatCells');
+if (fcEl) {
+  for (let i = 0; i < 18; i++) {
+    const d = document.createElement('div'); d.className = 'float-cell';
+    const s = Math.random() * 14 + 4;
+    const col = Math.random() > .5 ? `rgba(201,115,106,${Math.random()*.28+.06})` : `rgba(184,212,200,${Math.random()*.28+.06})`;
+    d.style.cssText = `width:${s}px;height:${s}px;background:${col};left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${Math.random()*8+6}s;animation-delay:${Math.random()*-10}s`;
+    fcEl.appendChild(d);
+  }
+}
+
+// ── HERO VIRUS CANVAS
+(function() {
+  const cv = el('virusCanvas'); if (!cv) return;
+  const vx = cv.getContext('2d');
+  function resize() { const s = cv.parentElement?.clientWidth || 480; cv.width = Math.min(s, 480); cv.height = cv.width; }
+  resize();
+  let rot = 0;
+  function draw(t) {
+    vx.clearRect(0, 0, cv.width, cv.height);
+    const cx = cv.width / 2, cy = cv.height / 2, r = cv.width * .28;
+    rot += .003;
+    const cells = [{ ox: cx, oy: cy, r, a: .9 }, { ox: cx + r * .22, oy: cy - r * .16, r: r * .55, a: .38 }, { ox: cx - r * .26, oy: cy + r * .2, r: r * .44, a: .28 }];
+    cells.forEach((c, ci) => {
+      const g = vx.createRadialGradient(c.ox - c.r * .2, c.oy - c.r * .2, 0, c.ox, c.oy, c.r);
+      if (ci === 0) { g.addColorStop(0, 'rgba(242,180,168,.92)'); g.addColorStop(.5, 'rgba(201,115,106,.78)'); g.addColorStop(1, 'rgba(160,80,70,.45)'); }
+      else { g.addColorStop(0, `rgba(201,115,106,${c.a*.65})`); g.addColorStop(1, `rgba(160,80,70,${c.a*.18})`); }
+      vx.beginPath(); vx.arc(c.ox, c.oy, c.r, 0, Math.PI * 2); vx.fillStyle = g; vx.fill();
+      if (ci === 0) {
+        vx.beginPath(); vx.arc(c.ox, c.oy, c.r, 0, Math.PI * 2); vx.strokeStyle = 'rgba(180,90,80,.28)'; vx.lineWidth = 2; vx.stroke();
+        for (let s = 0; s < 12; s++) {
+          const a = (s / 12) * Math.PI * 2 + rot;
+          const sl = c.r * .38 + Math.sin(t * .001 + s) * c.r * .07;
+          const x1 = c.ox + Math.cos(a) * c.r * .9, y1 = c.oy + Math.sin(a) * c.r * .9;
+          const x2 = c.ox + Math.cos(a) * (c.r + sl), y2 = c.oy + Math.sin(a) * (c.r + sl);
+          vx.beginPath(); vx.moveTo(x1, y1); vx.lineTo(x2, y2); vx.strokeStyle = 'rgba(180,90,80,.48)'; vx.lineWidth = 1.5; vx.lineCap = 'round'; vx.stroke();
+          vx.beginPath(); vx.arc(x2, y2, 3 + Math.sin(t * .002 + s) * .8, 0, Math.PI * 2); vx.fillStyle = 'rgba(160,70,65,.55)'; vx.fill();
+        }
+        const ng = vx.createRadialGradient(c.ox, c.oy, 0, c.ox, c.oy, c.r * .25);
+        ng.addColorStop(0, 'rgba(160,60,55,.5)'); ng.addColorStop(1, 'rgba(140,50,45,.08)');
+        vx.beginPath(); vx.arc(c.ox, c.oy, c.r * .25, 0, Math.PI * 2); vx.fillStyle = ng; vx.fill();
+      }
+    });
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + t * .0005 + i, d = r * 1.3 + Math.sin(t * .0008 + i) * r * .18;
+      const px = cx + Math.cos(a) * d, py = cy + Math.sin(a) * d, pr = r * .06 + Math.sin(t * .001 + i * 2) * r * .018;
+      vx.beginPath(); vx.arc(px, py, pr, 0, Math.PI * 2); vx.fillStyle = `rgba(201,115,106,${.13 + Math.sin(t*.001+i)*.08})`; vx.fill();
+    }
+    requestAnimationFrame(() => draw(t + 1));
+  }
+  draw(0);
+  window.addEventListener('resize', resize);
+})();
+
+// ── WAVE CHART
+(function() {
+  const cv = el('waveCanvas'); if (!cv) return;
+  const wx = cv.getContext('2d');
+  const pts = [0,.008,.02,.04,.08,.18,.35,.28,.22,.38,.82,.65,.55,.72,1,.88,.72,.58,.48,.42,.38,.3,.22,.18];
+  function draw() {
+    cv.width = cv.offsetWidth || 800; cv.height = 300;
+    const W = cv.width, H = cv.height, pad = 30, pW = (W - pad * 2) / (pts.length - 1);
+    const g = wx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, 'rgba(201,115,106,.22)'); g.addColorStop(1, 'rgba(201,115,106,.02)');
+    wx.beginPath(); wx.moveTo(pad, H - pad);
+    pts.forEach((v, i) => wx.lineTo(pad + i * pW, H - pad - v * (H - pad * 2)));
+    wx.lineTo(W - pad, H - pad); wx.closePath(); wx.fillStyle = g; wx.fill();
+    wx.beginPath(); wx.moveTo(pad, H - pad - pts[0] * (H - pad * 2));
+    pts.forEach((v, i) => {
+      if (!i) return;
+      const px = pad + (i - 1) * pW, py = H - pad - pts[i - 1] * (H - pad * 2);
+      const cx2 = pad + i * pW, cy2 = H - pad - v * (H - pad * 2);
+      wx.bezierCurveTo((px + cx2) / 2, py, (px + cx2) / 2, cy2, cx2, cy2);
+    });
+    wx.strokeStyle = 'rgba(201,115,106,.9)'; wx.lineWidth = 2.5; wx.stroke();
+    [{ idx: 6, label: 'Alpha', col: 'rgba(201,115,106,.8)' }, { idx: 14, label: 'Delta', col: 'rgba(184,92,82,.9)' }, { idx: 18, label: 'Omicron', col: 'rgba(196,151,74,.9)' }].forEach(v => {
+      const px = pad + v.idx * pW, py = H - pad - pts[v.idx] * (H - pad * 2);
+      wx.beginPath(); wx.moveTo(px, py); wx.lineTo(px, H - pad); wx.strokeStyle = v.col; wx.lineWidth = 1; wx.setLineDash([4, 4]); wx.stroke(); wx.setLineDash([]);
+      wx.beginPath(); wx.arc(px, py, 5, 0, Math.PI * 2); wx.fillStyle = v.col; wx.fill();
+      wx.font = 'bold 11px "Syne",sans-serif'; wx.fillStyle = v.col; wx.textAlign = 'center'; wx.fillText(v.label, px, py - 12);
+    });
+    wx.beginPath(); wx.moveTo(pad, H - pad); wx.lineTo(W - pad, H - pad); wx.strokeStyle = 'rgba(0,0,0,.1)'; wx.lineWidth = 1; wx.stroke();
+  }
+  onVisible(cv, draw, .3);
+  window.addEventListener('resize', () => onVisible(cv, draw, .3));
+})();
+
+// ── BUILDINGS (silence section)
+(function() {
+  const bl = el('bldLayer'); if (!bl) return;
+  [[38,110,200],[26,85,195],[52,145,190],[30,95,185],[20,65,195],[48,135,185],[36,105,190],[44,125,180],[22,75,193],[58,150,178],[34,95,188],[40,120,182]].forEach(([w, h, g]) => {
+    const b = document.createElement('div'); b.className = 'bld';
+    b.style.cssText = `width:${w}px;height:${h}px;margin-right:4px;background:rgb(${g},${g-4},${g-8})`;
+    for (let i = 0; i < Math.floor(Math.random() * 3); i++) {
+      const win = document.createElement('div');
+      win.style.cssText = `position:absolute;width:5px;height:4px;background:rgba(255,230,150,.42);top:${20+Math.random()*55}%;left:${10+Math.random()*70}%`;
+      b.appendChild(win);
+    }
+    bl.appendChild(b);
+  });
+})();
+
+// ── CLOUDS
+(function() {
+  const cl = el('cloudLayer'); if (!cl) return;
+  for (let i = 0; i < 5; i++) {
+    const c = document.createElement('div'); c.className = 'cloud';
+    const w = Math.random() * 150 + 70;
+    c.style.cssText = `width:${w}px;height:${w*.38}px;top:${Math.random()*35+5}%;animation-duration:${Math.random()*50+38}s;animation-delay:${Math.random()*-50}s;opacity:${Math.random()*.45+.28}`;
+    cl.appendChild(c);
+  }
+})();
+
+// ── DEATH COUNTER
+(function() {
+  const dc = el('deathCount'); if (!dc) return;
+  let done = false;
+  onVisible(dc, () => {
+    if (done) return; done = true;
+    let v = 0; const step = 7000000 / 100;
+    const iv = setInterval(() => { v = Math.min(v + step, 7000000); dc.textContent = Math.round(v).toLocaleString(); if (v >= 7000000) clearInterval(iv); }, 16);
+  });
+})();
+
+// ── TIMELINE FILL
+(function() {
+  const fill = el('tlFill'); if (!fill) return;
+  onVisible(fill, () => setTimeout(() => fill.style.width = '100%', 400), .3);
+})();
+
+// ── DIARY TABS
+qsa('.diary-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    qsa('.diary-tab').forEach(t => t.classList.remove('active'));
+    qsa('.diary-page').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    const page = qs(`.diary-page[data-page="${tab.dataset.page}"]`);
+    if (page) page.classList.add('active');
+  });
+});
+
+// ── HERO CARD PARTICLES
+['dp','pp','np'].forEach((id, ci) => {
+  const container = el(id); if (!container) return;
+  const colors = ['rgba(201,115,106,.55)', 'rgba(107,124,138,.55)', 'rgba(106,158,138,.55)'];
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div'); p.className = 'hcp';
+    const s = Math.random() * 3 + 1, dur = Math.random() * 7 + 4;
+    p.style.cssText = `width:${s}px;height:${s}px;background:${colors[ci]};left:${Math.random()*100}%;animation-duration:${dur}s;animation-delay:${Math.random()*-dur}s`;
+    container.appendChild(p);
+  }
+});
+
+// ── VACCINE BARS
+(function() {
+  const vb = el('vaxBars'); if (!vb) return;
+  onVisible(vb, () => {
+    qsa('.vb-fill').forEach((e, i) => setTimeout(() => e.style.width = e.dataset.pct + '%', i * 200));
+  }, .3);
+})();
+
+// ── CANDLE CANVAS
+(function() {
+  const cv = el('candleCanvas'); if (!cv) return;
+  const cx = cv.getContext('2d');
+  function resize() { cv.width = window.innerWidth; cv.height = cv.parentElement?.offsetHeight || 600; }
+  resize();
+  let candles = Array.from({ length: 70 }, (_, i) => ({
+    x: (i / 70) * window.innerWidth + Math.random() * 14 - 7,
+    y: cv.height - Math.random() * 40 - 5,
+    h: Math.random() * 100 + 35, phase: Math.random() * Math.PI * 2,
+    speed: Math.random() * .04 + .025, alpha: Math.random() * .5 + .22, warm: Math.random() > .4
+  }));
+  let candleCount = 0;
+  const lightBtn = el('lightBtn'), countEl = el('candleCount');
+  if (lightBtn) {
+    lightBtn.addEventListener('click', () => {
+      candleCount++;
+      if (countEl) countEl.textContent = `${candleCount} candle${candleCount === 1 ? '' : 's'} lit`;
+      candles.push({ x: Math.random() * cv.width, y: cv.height - 20, h: 110, phase: 0, speed: .04, alpha: .85, warm: true });
+    });
+  }
+  function draw() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    candles.forEach(c => {
+      c.phase += c.speed;
+      cx.save(); cx.globalAlpha = c.alpha * (.8 + Math.sin(c.phase) * .2);
+      const sw = Math.sin(c.phase) * .014, sh = 1 + Math.sin(c.phase * 1.3) * .1;
+      const g = cx.createLinearGradient(c.x, c.y, c.x, c.y - c.h * sh);
+      if (c.warm) { g.addColorStop(0, 'rgba(201,115,106,.95)'); g.addColorStop(.35, 'rgba(220,140,90,.7)'); g.addColorStop(1, 'rgba(255,240,200,0)'); }
+      else { g.addColorStop(0, 'rgba(180,100,90,.9)'); g.addColorStop(.4, 'rgba(210,160,100,.55)'); g.addColorStop(1, 'rgba(250,230,180,0)'); }
+      cx.beginPath(); cx.moveTo(c.x - 3.5, c.y); cx.quadraticCurveTo(c.x + sw * c.h, c.y - c.h * .5 * sh, c.x + sw * c.h * .4, c.y - c.h * sh); cx.quadraticCurveTo(c.x + sw * c.h, c.y - c.h * .5 * sh, c.x + 3.5, c.y); cx.fillStyle = g; cx.fill(); cx.restore();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+  window.addEventListener('resize', resize, { passive: true });
+})();
+
+// ── NAMES TICKER
+(function() {
+  const nt = el('namesTrack'); if (!nt) return;
+  const names = ['Amara O.','Chen W.','Priya S.','Giovanni R.','Fatima A.','James M.','Mei L.','Carlos V.','Aisha K.','Dimitri P.','Noor H.','Raj B.','Sofia L.','Kwame A.','Isabel F.','Yuki T.','Marek K.','Leila N.','Samuel O.','Eva M.','Hassan Y.','Anna K.','Pedro S.','Liu X.'];
+  [...names, ...names].forEach(n => { const p = document.createElement('div'); p.className = 'name-pill'; p.textContent = n; nt.appendChild(p); });
+})();
+
+// ── MEMORIAL MESSAGES
+(function() {
+  const mw = el('msgsWrap'); if (!mw) return;
+  ['In memory of my grandmother, Maria. She loved flowers. — R.P.', 'For Dr. Hassan, who worked until he could not. — A family', 'Never forgotten. Still here because of you.', 'To the nurses of Ward 7, City Hospital. Thank you.', 'My father, who died alone but is remembered together.'].forEach(m => {
+    const b = document.createElement('div'); b.className = 'msg-bubble'; b.textContent = m; mw.appendChild(b);
+  });
+  const btn = el('msgSubmit'), inp = el('msgInput');
+  if (btn && inp) btn.addEventListener('click', () => { const v = inp.value.trim(); if (v.length > 2) { const b = document.createElement('div'); b.className = 'msg-bubble'; b.textContent = v; mw.prepend(b); inp.value = ''; } });
+})();
+
+// ── SPINNING GLOBE
+(function() {
+  const cv = el('globeCanvas'); if (!cv) return;
+  const gx = cv.getContext('2d');
+  function resize() { const s = cv.parentElement?.clientWidth || 440; cv.width = Math.min(s, 440); cv.height = cv.width; }
+  resize();
+  const countries = [
+    { name:'USA', lat:38, lon:-97, deaths:'1.1M', col:'#943d35', r:12 },
+    { name:'Brazil', lat:-15, lon:-47, deaths:'710K', col:'#b85c52', r:10 },
+    { name:'India', lat:20, lon:78, deaths:'533K', col:'#c9736a', r:10 },
+    { name:'Russia', lat:61, lon:105, deaths:'390K', col:'#d4977a', r:8 },
+    { name:'Mexico', lat:23, lon:-102, deaths:'333K', col:'#d4977a', r:8 },
+    { name:'UK', lat:54, lon:-2, deaths:'230K', col:'#dab08a', r:7 },
+    { name:'Italy', lat:42, lon:12, deaths:'196K', col:'#dab08a', r:7 },
+    { name:'Peru', lat:-9, lon:-75, deaths:'218K', col:'#c9736a', r:7 },
+    { name:'Germany', lat:51, lon:10, deaths:'174K', col:'#e4c8a0', r:6 },
+    { name:'Indonesia', lat:-5, lon:120, deaths:'160K', col:'#d4977a', r:7 },
+    { name:'France', lat:46, lon:2, deaths:'167K', col:'#e4c8a0', r:6 },
+    { name:'China', lat:35, lon:105, deaths:'121K', col:'#e4c8a0', r:5 },
+    { name:'S.Africa', lat:-29, lon:25, deaths:'103K', col:'#dab08a', r:6 },
+  ];
+  let gbRot = 0;
+  function latLon(lat, lon, rot) {
+    const phi = (90 - lat) * Math.PI / 180, theta = (lon + rot) * Math.PI / 180;
+    return { x: Math.sin(phi) * Math.cos(theta), y: Math.cos(phi), z: Math.sin(phi) * Math.sin(theta) };
+  }
+  function draw() {
+    const W = cv.width, H = cv.height, R = W * .42, CX = W / 2, CY = H / 2;
+    gx.clearRect(0, 0, W, H);
+    const atm = gx.createRadialGradient(CX, CY, R * .8, CX, CY, R * 1.18);
+    atm.addColorStop(0, 'rgba(180,210,240,.1)'); atm.addColorStop(1, 'rgba(100,140,200,.03)');
+    gx.beginPath(); gx.arc(CX, CY, R * 1.18, 0, Math.PI * 2); gx.fillStyle = atm; gx.fill();
+    const g = gx.createRadialGradient(CX - R * .25, CY - R * .25, R * .05, CX, CY, R);
+    g.addColorStop(0, '#c8d8e8'); g.addColorStop(.5, '#a8c0d0'); g.addColorStop(1, '#7090a8');
+    gx.beginPath(); gx.arc(CX, CY, R, 0, Math.PI * 2); gx.fillStyle = g; gx.fill();
+    gx.strokeStyle = 'rgba(255,255,255,.06)'; gx.lineWidth = .5;
+    for (let lat = -60; lat <= 60; lat += 30) { gx.beginPath(); gx.ellipse(CX, CY - Math.sin(lat * Math.PI / 180) * R, Math.cos(lat * Math.PI / 180) * R, Math.cos(lat * Math.PI / 180) * R * .15, 0, 0, Math.PI * 2); gx.stroke(); }
+    countries.forEach(c => {
+      const pos = latLon(c.lat, c.lon, gbRot);
+      if (pos.z < 0) return;
+      const px = CX + pos.x * R, py = CY - pos.y * R;
+      const cg = gx.createRadialGradient(px, py, 0, px, py, c.r * 3);
+      cg.addColorStop(0, c.col + '99'); cg.addColorStop(1, c.col + '00');
+      gx.beginPath(); gx.arc(px, py, c.r * 3, 0, Math.PI * 2); gx.fillStyle = cg; gx.fill();
+      gx.beginPath(); gx.arc(px, py, c.r, 0, Math.PI * 2); gx.fillStyle = c.col; gx.fill();
+      gx.strokeStyle = 'rgba(255,255,255,.35)'; gx.lineWidth = 1; gx.stroke();
+      gx.font = `600 ${W*.013}px "Syne",sans-serif`; gx.fillStyle = 'rgba(30,30,40,.75)'; gx.textAlign = 'center'; gx.fillText(c.name, px, py - c.r - 4);
+    });
+    const sh = gx.createRadialGradient(CX - R * .3, CY - R * .35, 0, CX - R * .1, CY - R * .15, R * .7);
+    sh.addColorStop(0, 'rgba(255,255,255,.14)'); sh.addColorStop(1, 'rgba(255,255,255,0)');
+    gx.beginPath(); gx.arc(CX, CY, R, 0, Math.PI * 2); gx.fillStyle = sh; gx.fill();
+    gbRot += .12;
+    requestAnimationFrame(draw);
+  }
+  draw();
+  cv.addEventListener('mousemove', e => {
+    const rect = cv.getBoundingClientRect(), W = cv.width, R = W * .42, CX = W / 2, CY = W / 2;
+    const ex = (e.clientX - rect.left) * (W / rect.width), ey = (e.clientY - rect.top) * (W / rect.height);
+    let best = null, bestD = 999;
+    countries.forEach(c => { const pos = latLon(c.lat, c.lon, gbRot); if (pos.z < 0) return; const px = CX + pos.x * R, py = CY - pos.y * R, d = Math.hypot(ex - px, ey - py); if (d < bestD) { bestD = d; best = c; } });
+    if (best && bestD < 28) { const gc = el('globe-country'), gd = el('globe-data'); if (gc) gc.textContent = best.name; if (gd) gd.textContent = best.deaths + ' deaths reported'; }
+  });
+  window.addEventListener('resize', resize);
+})();
+
+
+// ── NEWSPAPER PAGES
+(function() {
+  const flipper = el('np-flipper'), nav = el('np-nav'); if (!flipper) return;
+  const pages = [
+    { date:'January 23, 2020', headline:'Chinese City of 11 Million Placed Under Complete Lockdown', sub:'Wuhan sealed as mystery pneumonia spreads — citizens told to stay indoors indefinitely', col1:'Chinese authorities quarantined Wuhan overnight, cutting transport links and ordering 11 million residents to stay home. The measure — never attempted at this scale — alarmed global health experts who said the disease could not be contained by borders alone.', col2:'WHO convened an emergency committee, stopping short of declaring a global health emergency. "The situation is serious," said the Director-General. At Wuhan airports, passengers in hazmat suits directed travellers to quarantine buses.' },
+    { date:'March 11, 2020', headline:'PANDEMIC.', sub:'WHO declares global emergency as virus reaches 114 nations — the world enters a new era', col1:'The WHO formally declared COVID-19 a pandemic — a word it had resisted for weeks. In 114 countries, governments scrambled to respond. Italy announced a national lockdown. The Dow Jones fell 10%, its worst day since 1987.', col2:'The NBA suspended its season. Schools in 22 countries closed. For billions of people, the word felt less like a medical designation and more like a line drawn across their lives — a before and an after.' },
+    { date:'December 8, 2020', headline:'The First Vaccine Is Given.', sub:'Margaret Keenan, 90, first person worldwide to receive an approved COVID vaccine', col1:'At 6:31am on Tuesday morning, Margaret Keenan, a 90-year-old grandmother from Coventry, rolled up her sleeve and made history. The Pfizer vaccine — developed in 11 months — entered her arm. "It is the best early birthday present," she said.', col2:'In Wuhan, doctors who treated the first patients wept. In New York, nurses applauded a television screen. Scientists who had worked 20-hour days for a year finally slept. The road back was long. But it had begun.' },
+  ];
+  let current = 0;
+  function render(idx) {
+    current = idx; const p = pages[idx];
+    flipper.innerHTML = '';
+    const d = document.createElement('div'); d.className = 'np-page active';
+    d.innerHTML = '<div class="np-masthead">The World Post</div>' +
+      '<div class="np-edition"><span>' + p.date + '</span></div>' +
+      '<h2 class="np-headline">' + p.headline + '</h2>' +
+      '<div class="np-sub">' + p.sub + '</div>' +
+      '<div class="np-cols"><div class="np-col"><p>' + p.col1 + '</p></div><div class="np-col"><p>' + p.col2 + '</p></div></div>';
+    flipper.appendChild(d);
+    qsa('.np-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  }
+  if (nav) pages.forEach((_, i) => { const b = document.createElement('button'); b.className = 'np-btn' + (i === 0 ? ' active' : ''); b.textContent = pages[i].date; b.onclick = () => render(i); nav.appendChild(b); });
+  render(0);
+})();
+
+// ── VARIANT TREE
+(function() {
+  const cv = el('vtCanvas'); if (!cv) return;
+  const vx = cv.getContext('2d');
+  function resize() { cv.width = cv.offsetWidth || 1100; cv.height = 400; }
+  resize();
+  const variants = [
+    { name:'Original', date:'Dec 2019', x:.08, y:.5, color:'#943d35', mutations:0, parent:null },
+    { name:'Alpha',    date:'Sep 2020', x:.28, y:.3, color:'#b85c52', mutations:17, parent:0 },
+    { name:'Beta',     date:'Oct 2020', x:.28, y:.65, color:'#c9736a', mutations:21, parent:0 },
+    { name:'Delta',    date:'Oct 2020', x:.5, y:.38, color:'#943d35', mutations:13, parent:1 },
+    { name:'Gamma',    date:'Nov 2020', x:.28, y:.82, color:'#d4977a', mutations:17, parent:0 },
+    { name:'Omicron',  date:'Nov 2021', x:.72, y:.28, color:'#b85c52', mutations:50, parent:3 },
+    { name:'BA.2',     date:'Feb 2022', x:.88, y:.2, color:'#c9736a', mutations:8, parent:5 },
+    { name:'BA.5',     date:'Apr 2022', x:.88, y:.38, color:'#d4977a', mutations:12, parent:5 },
+    { name:'XBB',      date:'Oct 2022', x:.88, y:.55, color:'#dab08a', mutations:14, parent:5 },
+  ];
+  function draw() {
+    const W = cv.width, H = cv.height;
+    vx.clearRect(0, 0, W, H);
+    variants.forEach(v => {
+      if (v.parent === null) return;
+      const p = variants[v.parent];
+      vx.beginPath(); vx.moveTo(p.x * W, p.y * H);
+      vx.bezierCurveTo(p.x * W + (v.x - p.x) * W * .5, p.y * H, v.x * W - (v.x - p.x) * W * .3, v.y * H, v.x * W, v.y * H);
+      vx.strokeStyle = v.color + '66'; vx.lineWidth = 1.5; vx.stroke();
+    });
+    variants.forEach(v => {
+      const px = v.x * W, py = v.y * H, pulse = 1 + Math.sin(Date.now() * .002 + v.x * 10) * .08;
+      const g = vx.createRadialGradient(px, py, 0, px, py, 18 * pulse);
+      g.addColorStop(0, v.color + 'cc'); g.addColorStop(1, v.color + '00');
+      vx.beginPath(); vx.arc(px, py, 18 * pulse, 0, Math.PI * 2); vx.fillStyle = g; vx.fill();
+      vx.beginPath(); vx.arc(px, py, 9, 0, Math.PI * 2); vx.fillStyle = v.color; vx.fill();
+      vx.strokeStyle = 'rgba(255,255,255,.25)'; vx.lineWidth = 1.5; vx.stroke();
+      vx.font = `bold ${W*.012}px "Syne",sans-serif`; vx.fillStyle = 'rgba(26,26,34,.85)'; vx.textAlign = 'center'; vx.fillText(v.name, px, py - 14);
+      vx.font = `${W*.011}px "Syne Mono",monospace`; vx.fillStyle = 'rgba(74,74,85,.65)'; vx.fillText(v.date, px, py + 22);
+      if (v.mutations > 0) { vx.fillStyle = 'rgba(148,61,53,.8)'; vx.fillText('+' + v.mutations + ' mut', px, py + 34); }
+    });
+    requestAnimationFrame(draw);
+  }
+  onVisible(cv, draw, .2);
+  window.addEventListener('resize', resize);
+})();
+
+// ── MASK SIMULATION
+(function() {
+  const cv = el('maskCanvas'); if (!cv) return;
+  const mx = cv.getContext('2d');
+  function resize() { cv.width = cv.offsetWidth || 520; cv.height = 340; }
+  resize();
+  let maskType = 'none', particles = [];
+  const stopRate = { none: 0, cloth: .5, surgical: .7, n95: .95 };
+  function step() {
+    if (Math.random() < .07) particles.push({ x: cv.width * .2, y: cv.height * .5 + (Math.random() - .5) * 55, vx: Math.random() * 2 + 1.4, vy: (Math.random() - .5) * .7, r: Math.random() * 3 + 1.5, blocked: false });
+    particles.forEach(p => { if (p.blocked) return; p.x += p.vx; p.y += p.vy; if (p.x > cv.width * .55 && Math.random() < stopRate[maskType]) { p.blocked = true; p.vx = 0; p.vy = 0; } });
+    particles = particles.filter(p => p.x < cv.width + 10 && p.y > -10 && p.y < cv.height + 10);
+  }
+  function draw() {
+    mx.clearRect(0, 0, cv.width, cv.height);
+    const W = cv.width, H = cv.height;
+    mx.fillStyle = 'rgba(74,74,85,.12)'; mx.beginPath(); mx.ellipse(W*.12, H*.4, 17, 21, 0, 0, Math.PI*2); mx.fill(); mx.fillRect(W*.08, H*.62, 27, 38);
+    const c = { none:'transparent', cloth:'rgba(184,212,200,.28)', surgical:'rgba(122,158,142,.45)', n95:'rgba(74,74,85,.65)' }[maskType];
+    if (maskType !== 'none') { mx.fillStyle = c; mx.fillRect(W * .53, H * .2, 11, H * .6); mx.strokeStyle = 'rgba(122,158,142,.5)'; mx.lineWidth = 1.5; mx.strokeRect(W * .53, H * .2, 11, H * .6); }
+    mx.fillStyle = 'rgba(74,74,85,.12)'; mx.beginPath(); mx.ellipse(W*.88, H*.4, 17, 21, 0, 0, Math.PI*2); mx.fill(); mx.fillRect(W*.84, H*.62, 27, 38);
+    step(); particles.forEach(p => { mx.beginPath(); mx.arc(p.x, p.y, p.r, 0, Math.PI*2); mx.fillStyle = p.blocked ? 'rgba(122,158,142,.65)' : 'rgba(201,115,106,.75)'; mx.fill(); });
+    mx.font = `bold 11px "Syne",sans-serif`; mx.fillStyle = 'rgba(74,74,85,.65)'; mx.textAlign = 'center'; mx.fillText('Source', W*.12, H*.88); mx.fillText('Target', W*.88, H*.88);
+    mx.fillStyle = 'rgba(122,158,142,.85)'; mx.fillText(Math.round(stopRate[maskType]*100)+'% blocked', W*.55, H*.14);
+    requestAnimationFrame(draw);
+  }
+  onVisible(cv, draw, .2);
+  qsa('.mask-btn').forEach(b => b.addEventListener('click', () => { maskType = b.dataset.mask; particles = []; qsa('.mask-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); }));
+  window.addEventListener('resize', resize);
+})();
+
+// ── MRNA STEPS
+(function() {
+  const container = el('mrna-steps'); if (!container) return;
+  const steps = [
+    { title:'Lipid Nanoparticle', desc:'The mRNA is wrapped in a tiny fat bubble that fuses with your cell membrane to deliver the instruction inside.' },
+    { title:'mRNA Enters the Cell', desc:'Ribosomes read the mRNA strand. The instruction: make the coronavirus spike protein.' },
+    { title:'Spike Proteins Made', desc:'Your cells produce harmless spike proteins — the same crown-like protrusions found on the real virus.' },
+    { title:'Immune Response', desc:'Your immune system detects the spike proteins and launches a defence. B-cells and T-cells mobilise.' },
+    { title:'Antibodies Created', desc:'Millions of antibodies form, perfectly shaped to neutralise the real virus. The mRNA dissolves — leaving only immunity.' },
+  ];
+  steps.forEach((s, i) => {
+    const d = document.createElement('div'); d.className = 'mrna-step';
+    d.innerHTML = `<div class="mrna-step-n">0${i+1}</div><div class="mrna-step-body"><h4>${s.title}</h4><p>${s.desc}</p></div>`;
+    container.appendChild(d);
+  });
+  const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('vis'), 100); obs.unobserve(e.target); } }), { threshold: .1 });
+  qsa('.mrna-step').forEach(s => obs.observe(s));
+})();
+
+
+// ── BALCONY SCENE
+(function() {
+  const grid = el('apt-grid'); if (!grid) return;
+  const colors = ['#c9736a','#7a9e8e','#c4974a','#6b7c8a','#b85c52'];
+  for (let col = 0; col < 4; col++) {
+    const c = document.createElement('div'); c.className = 'apt-col';
+    for (let row = 0; row < 5; row++) {
+      const u = document.createElement('div'); u.className = 'apt-unit';
+      const w1 = document.createElement('div'); w1.className = 'apt-window ' + (Math.random() > .4 ? 'on' : 'off');
+      const w2 = document.createElement('div'); w2.className = 'apt-window ' + (Math.random() > .4 ? 'on' : 'off');
+      const rail = document.createElement('div'); rail.className = 'apt-balcony-rail';
+      u.appendChild(w1); u.appendChild(w2); u.appendChild(rail);
+      if (Math.random() > .45) {
+        const person = document.createElement('div'); person.className = 'apt-person';
+        person.style.cssText = `background:${colors[Math.floor(Math.random()*colors.length)]};opacity:0`;
+        const clap = document.createElement('div'); clap.className = 'apt-clap'; clap.textContent = '\uD83D\uDC4F'; clap.style.opacity = '0';
+        u.appendChild(person); u.appendChild(clap);
+        const delay = Math.random() * 2800;
+        setTimeout(() => { person.style.opacity = '1'; clap.style.opacity = '1'; }, delay);
+      }
+      c.appendChild(u);
+    }
+    grid.appendChild(c);
+  }
+})();
+
+
+// ── SCROLLJACK
+(function() {
+  const sec = el('sj-sec'); if (!sec) return;
+  let done = false;
+  onVisible(sec, () => {
+    if (done) return; done = true;
+    const t = el('sj-t'), b = el('sj-b'), l = el('sj-l'), r = el('sj-r');
+    if (t) t.style.height = '26vh'; if (b) b.style.height = '26vh';
+    if (l) l.style.width = '16vw'; if (r) r.style.width = '16vw';
+    let d = 0; const num = el('sj-num');
+    const iv = setInterval(() => { d = Math.min(d + 3, 365); if (num) num.textContent = d; if (d >= 365) { clearInterval(iv); setTimeout(() => { if (t) t.style.height = '0'; if (b) b.style.height = '0'; if (l) l.style.width = '0'; if (r) r.style.width = '0'; }, 3000); } }, 28);
+  }, .6);
+})();
+
+// ── ICU MONITOR
+(function() {
+  const cv = el('icu-canvas'); if (!cv) return;
+  const ix = cv.getContext('2d');
+  let active = false, icuT = 0, flatTimer = 0, pts = [];
+  function resize() { cv.width = cv.offsetWidth || 960; cv.height = 130; }
+  resize();
+  function wave(t) { const p = t % 80; if (p < 2) return 65; if (p < 4) return 58; if (p < 6) return 75; if (p < 8) return 15; if (p < 10) return 95; if (p < 12) return 50; if (p < 14) return 65; return 65 + Math.sin(t * .15) * .5; }
+  function draw() {
+    if (!active) return;
+    cv.width = cv.offsetWidth || 960; const W = cv.width, H = cv.height;
+    ix.fillStyle = 'rgba(0,0,0,.5)'; ix.fillRect(0, 0, W, H);
+    ix.strokeStyle = 'rgba(0,255,80,.05)'; ix.lineWidth = .4;
+    for (let y = 0; y < H; y += 14) { ix.beginPath(); ix.moveTo(0, y); ix.lineTo(W, y); ix.stroke(); }
+    icuT += 2; flatTimer++;
+    const flat = Math.floor(icuT / 400) % 3 === 2 && flatTimer % 120 < 30;
+    pts.push(flat ? H / 2 : wave(icuT));
+    if (pts.length > W) pts.shift();
+    ix.beginPath();
+    pts.forEach((v, i) => { ix.strokeStyle = flat ? 'rgba(239,68,68,.9)' : 'rgba(80,220,100,.9)'; ix.lineWidth = 2; if (i === 0) ix.moveTo(i, v); else ix.lineTo(i, v); });
+    ix.stroke();
+    const lastY = pts[pts.length - 1] || H / 2;
+    ix.beginPath(); ix.arc(pts.length - 1, lastY, 3, 0, Math.PI * 2); ix.fillStyle = flat ? '#ef4444' : 'rgba(80,220,100,1)'; ix.fill();
+    const hr = flat ? 0 : Math.round(72 + Math.sin(icuT * .02) * 12);
+    const o2n = flat ? 82 : Math.round(94 + Math.sin(icuT * .015) * 3);
+    const hrEl = el('icu-hr'), bpEl = el('icu-bp'), o2El = el('icu-o2'), tmpEl = el('icu-temp');
+    if (hrEl) { hrEl.textContent = hr ? hr + 'bpm' : 'FLAT'; hrEl.style.color = !hr ? '#ef4444' : '#f59e0b'; }
+    if (bpEl) bpEl.textContent = flat ? '--/--' : '120/80';
+    if (o2El) { o2El.textContent = o2n + '%'; o2El.style.color = o2n < 90 ? '#ef4444' : o2n < 94 ? '#f59e0b' : 'var(--sage-mid)'; }
+    if (tmpEl) tmpEl.textContent = flat ? '--' : (37.2 + Math.sin(icuT * .01) * .4).toFixed(1) + 'C';
+    requestAnimationFrame(draw);
+  }
+  onVisible(cv, () => { active = true; draw(); }, .3);
+  window.addEventListener('resize', resize);
+})();
+
+// ── O2 METER
+(function() {
+  const cv = el('o2Canvas'); if (!cv) return;
+  const ox = cv.getContext('2d');
+  cv.width = 220; cv.height = 220;
+  let val = 98, dir = -1, running = false;
+  function draw(v) {
+    ox.clearRect(0, 0, 220, 220);
+    const col = v >= 94 ? '#7a9e8e' : v >= 88 ? '#f59e0b' : '#ef4444';
+    ox.beginPath(); ox.arc(110, 110, 88, Math.PI * .7, Math.PI * 2.3); ox.strokeStyle = 'rgba(0,0,0,.08)'; ox.lineWidth = 14; ox.lineCap = 'round'; ox.stroke();
+    ox.beginPath(); ox.arc(110, 110, 88, Math.PI * .7, Math.PI * .7 + Math.PI * 1.6 * (v / 100)); ox.strokeStyle = col; ox.lineWidth = 14; ox.lineCap = 'round'; ox.stroke();
+    const vEl = el('o2-val'); if (vEl) { vEl.textContent = Math.round(v); vEl.style.color = col; }
+  }
+  draw(98);
+  onVisible(cv, () => {
+    if (running) return; running = true;
+    function anim() { val += dir * .07; if (val <= 72) { dir = 1; setTimeout(() => { dir = -1; }, 4000); } if (val >= 98) dir = -1; draw(Math.max(72, Math.min(98, val))); requestAnimationFrame(anim); }
+    setTimeout(anim, 600);
+  }, .4);
+})();
+
+// ── 7M DOTS
+(function() {
+  const cv = el('dots-canvas'); if (!cv) return;
+  const dx = cv.getContext('2d');
+  const TOTAL = 7000;
+  let dotsArr = [], running = false;
+  function init() {
+    cv.width = cv.offsetWidth || 1100; cv.height = 380;
+    dotsArr = [];
+    const cols = Math.floor(cv.width / 11), rows = Math.floor(cv.height / 11);
+    for (let i = 0; i < TOTAL; i++) dotsArr.push({ x: ((i % cols) + .5) * (cv.width / cols), y: (Math.floor(i / cols) + .5) * (cv.height / rows), alpha: 0, target: .55 });
+  }
+  function draw() {
+    dx.clearRect(0, 0, cv.width, cv.height);
+    let shown = 0;
+    dotsArr.forEach(d => { d.alpha = Math.min(d.alpha + .003, d.target); dx.beginPath(); dx.arc(d.x, d.y, 1.8, 0, Math.PI * 2); dx.fillStyle = `rgba(201,115,106,${d.alpha})`; dx.fill(); if (d.alpha > .1) shown++; });
+    const sEl = el('dots-shown'); if (sEl) sEl.textContent = (shown * 1000).toLocaleString();
+    requestAnimationFrame(draw);
+  }
+  onVisible(cv, () => { if (running) return; running = true; init(); draw(); }, .2);
+  cv.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(), mx = (e.clientX-r.left)*(cv.width/r.width), my = (e.clientY-r.top)*(cv.height/r.height); dotsArr.forEach(d => { const dist = Math.hypot(d.x-mx,d.y-my); d.target = dist < 40 ? 1 : dist < 80 ? .75 : .55; }); });
+  cv.addEventListener('mouseleave', () => dotsArr.forEach(d => d.target = .55));
+  window.addEventListener('resize', () => { init(); });
+})();
+
+
+// ── HEARTBEAT INTRO
+(function() {
+  const cv = el('ecg-canvas'), screen = el('intro-screen'); if (!cv || !screen) return;
+  const ex = cv.getContext('2d');
+  cv.width = cv.offsetWidth || 700; cv.height = 110;
+  let t = 0;
+  function wave(pos) { const p = pos % 120; if (p < 5) return 55; if (p < 8) return 47; if (p < 12) return 70; if (p < 16) return 0; if (p < 20) return 100; if (p < 24) return 78; if (p < 30) return 55; return 55 + Math.sin(p * .3) * .5; }
+  function draw() {
+    ex.clearRect(0, 0, cv.width, cv.height);
+    ex.strokeStyle = 'rgba(0,255,80,.05)'; ex.lineWidth = .4;
+    for (let y = 0; y < cv.height; y += 18) { ex.beginPath(); ex.moveTo(0, y); ex.lineTo(cv.width, y); ex.stroke(); }
+    ex.beginPath();
+    for (let x = 0; x < cv.width; x++) {
+      const age = t - x; if (age < 0 || age > cv.width) continue;
+      const y = wave(age); const alpha = Math.max(0, 1 - age / cv.width);
+      ex.strokeStyle = `rgba(80,220,100,${alpha * .9})`; ex.lineWidth = 1.8;
+      if (x === 0) ex.moveTo(x, y); else ex.lineTo(x, y);
+    }
+    ex.stroke();
+    t += 4;
+    if (!screen.classList.contains('gone')) requestAnimationFrame(draw);
+  }
+  draw();
+  const dateEl = el('intro-date'); if (dateEl) setTimeout(() => dateEl.style.opacity = '1', 1200);
+  setTimeout(() => {
+    screen.classList.add('gone');
+    setTimeout(() => { const bar = el('emg-bar'); if (bar) bar.classList.add('show'); }, 2000);
+  }, 3800);
+  const xBtn = el('emg-x'); if (xBtn) xBtn.addEventListener('click', () => { const bar = el('emg-bar'); if (bar) bar.classList.remove('show'); });
+})();
+
+// ── CRACK OVERLAY
+(function() {
+  const ov = el('crack-overlay'), cv = el('crack-canvas'); if (!ov || !cv) return;
+  const cx = cv.getContext('2d');
+  let drawn = false;
+  function drawCracks() {
+    cv.width = window.innerWidth; cv.height = window.innerHeight;
+    cx.strokeStyle = 'rgba(0,0,0,.16)'; cx.lineWidth = 1;
+    function crack(x, y, angle, depth) {
+      if (depth < 1) return;
+      const len = Math.random() * 100 + 50;
+      const ex = x + Math.cos(angle) * len, ey = y + Math.sin(angle) * len;
+      cx.beginPath(); cx.moveTo(x, y); cx.lineTo(ex, ey); cx.stroke();
+      for (let i = 0; i < Math.floor(Math.random() * 2) + 1; i++) crack(ex, ey, angle + (Math.random() - .5) * .9, depth - 1);
+    }
+    [[cv.width*.2,cv.height*.3],[cv.width*.75,cv.height*.2],[cv.width*.5,cv.height*.7]].forEach(([ox,oy]) => { for (let a = 0; a < 8; a++) crack(ox, oy, (a/8)*Math.PI*2, 4); });
+  }
+  const trigger = el('sj-sec');
+  onVisible(trigger, () => { if (drawn) return; drawn = true; drawCracks(); ov.style.opacity = '1'; setTimeout(() => ov.style.opacity = '0', 4000); }, .5);
+})();
+
+// ── ECONOMY BAR RACE
+(function() {
+  const barsEl = el('econ-bars'), yearEl = el('econ-year'); if (!barsEl) return;
+  const countries = ['USA','China','UK','India','Brazil','Italy','Germany','France','Spain','Japan'];
+  const colors = ['#943d35','#c9736a','#d4977a','#b85c52','#c9736a','#dab08a','#7a9e8e','#9dbfb2','#e4c8a0','#c4974a'];
+  const data = { '2019':[2.3,6,1.7,6.5,1.4,0.3,0.6,1.8,2,0.3], 'Q1 2020':[-1.2,2.3,-1.8,-5.2,-1.5,-5.6,-1.9,-5.8,-5.2,-0.6], 'Q2 2020':[-9,-6.8,-20.4,-23.9,-11.4,-18,-9.7,-13.8,-22.1,-7.9], 'Q3 2020':[7.5,4.9,16,21,7.7,15.9,8.5,18.1,16.6,5.3], 'Q4 2020':[-2.5,6.5,-7.8,-7.3,-4.1,-6.6,-3.7,-4.9,-9.1,-4.8], '2021':[5.7,8.1,7.4,8.7,4.6,6.7,2.9,6.8,5.1,1.7], '2022':[2.1,3,4.1,7.2,2.9,3.7,1.8,2.5,5.5,1] };
+  const periods = Object.keys(data);
+  let period = 0, playing = false, timer = null;
+  function build() {
+    barsEl.innerHTML = '';
+    countries.forEach((c, i) => { const row = document.createElement('div'); row.className = 'econ-bar-row'; row.innerHTML = `<div class="econ-bar-name">${c}</div><div class="econ-bar-track"><div class="econ-bar-fill" id="eb${i}" style="background:${colors[i]};width:0"></div></div><div class="econ-bar-val" id="ev${i}">-</div>`; barsEl.appendChild(row); });
+  }
+  function render(idx) {
+    const vals = data[periods[idx]]; if (!vals) return;
+    if (yearEl) yearEl.textContent = periods[idx];
+    const maxA = Math.max(...vals.map(Math.abs), 1);
+    vals.forEach((v, i) => {
+      const f = el('eb' + i), vl = el('ev' + i);
+      if (f) { f.style.width = (Math.abs(v) / maxA * 100) + '%'; f.style.opacity = v < 0 ? '1' : '.6'; }
+      if (vl) { vl.textContent = (v > 0 ? '+' : '') + v + '%'; vl.style.color = v >= 0 ? 'rgba(122,158,142,.85)' : 'rgba(201,115,106,.85)'; }
+    });
+  }
+  build(); onVisible(barsEl, () => render(0), .3);
+  const playBtn = el('econ-play'), resetBtn = el('econ-reset');
+  if (playBtn) playBtn.addEventListener('click', () => {
+    if (playing) { clearInterval(timer); playing = false; playBtn.textContent = '\u25BA Play'; playBtn.classList.remove('active'); return; }
+    playing = true; playBtn.textContent = '\u23F8 Pause'; playBtn.classList.add('active');
+    timer = setInterval(() => { period = (period + 1) % periods.length; render(period); if (period === periods.length - 1) { clearInterval(timer); playing = false; playBtn.textContent = '\u25BA Play'; playBtn.classList.remove('active'); } }, 900);
+  });
+  if (resetBtn) resetBtn.addEventListener('click', () => { clearInterval(timer); playing = false; period = 0; render(0); if(playBtn){playBtn.textContent='\u25BA Play';playBtn.classList.remove('active');} });
+})();
+
+// ── AGE RINGS
+(function() {
+  const cv = el('ageCanvas'); if (!cv) return;
+  const ax = cv.getContext('2d');
+  function resize() { const s = cv.parentElement?.clientWidth || 400; cv.width = Math.min(s, 400); cv.height = cv.width; }
+  resize();
+  const groups = [{label:'80+',pct:38,color:'#943d35'},{label:'70-79',pct:25,color:'#b85c52'},{label:'60-69',pct:18,color:'#c9736a'},{label:'50-59',pct:10,color:'#d4977a'},{label:'40-49',pct:5,color:'#dab08a'},{label:'Under 40',pct:4,color:'#7a9e8e'}];
+  let hovered = -1, anims = groups.map(() => 0);
+  const legend = el('age-legend');
+  if (legend) groups.forEach((g, i) => {
+    const item = document.createElement('div'); item.className = 'age-leg-item';
+    item.innerHTML = `<div class="age-leg-dot" style="background:${g.color}"></div><span class="age-leg-label">${g.label}</span><span class="age-leg-pct">${g.pct}% of deaths</span>`;
+    item.addEventListener('mouseenter', () => hovered = i); item.addEventListener('mouseleave', () => hovered = -1);
+    legend.appendChild(item);
+  });
+  function draw() {
+    const W = cv.width, H = cv.height, cx = W/2, cy = H/2, maxR = Math.min(W,H)*.44, minR = maxR*.12;
+    ax.clearRect(0,0,W,H);
+    groups.forEach((g,i) => {
+      anims[i] += ((hovered===i ? 1 : .75) - anims[i]) * .08;
+      const r = minR + (maxR-minR)*((groups.length-i)/groups.length);
+      const ir = minR + (maxR-minR)*((groups.length-i-1)/groups.length);
+      const ea = -Math.PI/2 + Math.PI*2*(g.pct/100)*anims[i];
+      ax.beginPath(); ax.arc(cx,cy,r,0,Math.PI*2); ax.strokeStyle='rgba(0,0,0,.06)'; ax.lineWidth=r-ir-3; ax.stroke();
+      ax.beginPath(); ax.arc(cx,cy,(r+ir)/2,-Math.PI/2,ea); ax.strokeStyle=g.color+(hovered===i?'ff':'cc'); ax.lineWidth=r-ir-4; ax.lineCap='round'; ax.stroke();
+      if (hovered===i) { const ma=(-Math.PI/2+ea)/2; ax.font=`bold 11px "Syne",sans-serif`; ax.fillStyle='#fff'; ax.textAlign='center'; ax.fillText(g.pct+'%',cx+Math.cos(ma)*(r+ir)/2,cy+Math.sin(ma)*(r+ir)/2+4); }
+    });
+    ax.font=`bold 13px "Syne",sans-serif`; ax.fillStyle=hovered>=0?groups[hovered].color:'rgba(74,74,85,.65)'; ax.textAlign='center'; ax.fillText(hovered>=0?groups[hovered].label:'Age',cx,cy-6);
+    ax.font=`11px "Syne Mono",monospace`; ax.fillStyle='rgba(74,74,85,.45)'; ax.fillText(hovered>=0?groups[hovered].pct+'%':'Groups',cx,cy+10);
+    requestAnimationFrame(draw);
+  }
+  onVisible(cv, draw, .2);
+  window.addEventListener('resize', resize);
+})();
+
+// ── ANXIETY METER
+(function() {
+  const stages = [{pct:12,val:'12%',desc:'Pre-pandemic baseline anxiety rate worldwide. Life is normal.',color:'#7a9e8e'},{pct:28,val:'28%',desc:'January 2020 — news of a mysterious illness spreads. Unease begins.',color:'#c4974a'},{pct:44,val:'44%',desc:'March 2020 — lockdowns announced. Uncertainty, job losses, isolation.',color:'#d4977a'},{pct:62,val:'62%',desc:'April 2020 — peak first wave. Hospitals overwhelmed. Fear everywhere.',color:'#c9736a'},{pct:55,val:'55%',desc:'Summer 2020 — brief relief. Restrictions ease slightly. Hope flickers.',color:'#d4977a'},{pct:68,val:'68%',desc:'Winter 2020-21 — second wave surges. Vaccine hope vs variant fear.',color:'#b85c52'},{pct:48,val:'48%',desc:'Mid 2021 — vaccines roll out. Numbers fall. Light at the end.',color:'#dab08a'},{pct:32,val:'32%',desc:'2022 — restrictions lift. The world reopens. Healing begins.',color:'#c4974a'},{pct:18,val:'18%',desc:'2023 — the new normal. Scars remain but the crisis has passed.',color:'#7a9e8e'}];
+  let done = false;
+  function setStage(s) { const f=el('anx-fill'),v=el('anx-val'),d=el('anx-desc'); if(f)f.style.width=s.pct+'%'; if(v){v.textContent=s.val;v.style.color=s.color;} if(d)d.textContent=s.desc; }
+  const sec = el('anxiety-sec');
+  onVisible(sec, () => { if(done)return; done=true; setStage(stages[0]); let i=0; const iv=setInterval(()=>{i++;if(i>=stages.length){clearInterval(iv);return;} setStage(stages[i]);},1100); }, .4);
+})();
+
+// ── EMPTY SCENES
+(function() {
+  function initScene(id, drawFn) {
+    const cv = el(id); if (!cv) return;
+    onVisible(cv, () => {
+      cv.width = cv.parentElement?.offsetWidth || 420;
+      cv.height = Math.round(cv.width * .75);
+      drawFn(cv, cv.getContext('2d'));
+    }, .15);
+  }
+  function drawClassroom(cv, x) {
+    const W=cv.width,H=cv.height; x.fillStyle='#e8e0d4'; x.fillRect(0,0,W,H); x.fillStyle='#d8d0c4'; x.fillRect(0,H*.65,W,H);
+    const gl=x.createLinearGradient(W*.6,0,W,H*.5); gl.addColorStop(0,'rgba(220,235,245,.5)'); gl.addColorStop(1,'rgba(220,235,245,0)'); x.fillStyle=gl; x.fillRect(W*.6,0,W*.4,H*.6);
+    x.strokeStyle='rgba(180,170,155,.55)'; x.lineWidth=2.5; x.strokeRect(W*.68,H*.05,W*.24,H*.4); x.beginPath(); x.moveTo(W*.8,H*.05); x.lineTo(W*.8,H*.45); x.stroke(); x.beginPath(); x.moveTo(W*.68,H*.25); x.lineTo(W*.92,H*.25); x.stroke();
+    x.fillStyle='#3a4a3a'; x.fillRect(W*.08,H*.05,W*.45,H*.32); x.font=`${W*.026}px "Cormorant",serif`; x.fillStyle='rgba(255,255,255,.18)'; x.textAlign='center'; x.fillText('Lesson cancelled.',W*.305,H*.23);
+    for(let r=0;r<2;r++) for(let c=0;c<3;c++){const dx=W*(.1+c*.28),dy=H*(.52+r*.2); x.fillStyle='#c8b8a0'; x.fillRect(dx,dy,W*.2,H*.08); x.fillStyle='#b8a890'; x.fillRect(dx+W*.04,dy+H*.08,W*.12,H*.1);}
+  }
+  function drawStadium(cv, x) {
+    const W=cv.width,H=cv.height; const sk=x.createLinearGradient(0,0,0,H*.45); sk.addColorStop(0,'#b0c8d8'); sk.addColorStop(1,'#d0dce4'); x.fillStyle=sk; x.fillRect(0,0,W,H*.45);
+    x.fillStyle='#5a8a4a'; x.fillRect(0,H*.45,W,H*.3); for(let i=0;i<5;i++){x.fillStyle=i%2===0?'#5a8a4a':'#508040'; x.fillRect(i*W/5,H*.45,W/5,H*.3);}
+    x.strokeStyle='rgba(255,255,255,.6)'; x.lineWidth=2; x.strokeRect(W*.1,H*.48,W*.8,H*.22); x.beginPath(); x.arc(W/2,H*.59,H*.08,0,Math.PI*2); x.stroke();
+    for(let row=0;row<3;row++){x.fillStyle=`rgba(90,80,70,${.4+row*.15})`; x.fillRect(0,H*(.75+row*.07),W,H*.07); for(let s=0;s<16;s++){x.fillStyle=Math.random()>.92?'#c9736a':'rgba(80,70,65,.45)'; x.fillRect(s*(W/16)+2,H*(.76+row*.07),W/16-3,H*.05);}}
+    x.font=`${W*.048}px "Cormorant",serif`; x.fillStyle='rgba(255,255,255,.12)'; x.textAlign='center'; x.fillText('MATCH POSTPONED',W/2,H*.72);
+  }
+  function drawAirport(cv, x) {
+    const W=cv.width,H=cv.height; x.fillStyle='#ddd5c8'; x.fillRect(0,0,W,H); x.fillStyle='#e8e0d4'; x.fillRect(0,H*.55,W,H);
+    for(let i=0;i<4;i++){x.fillStyle='rgba(180,210,230,.32)'; x.fillRect(W*(.05+i*.24),H*.05,W*.18,H*.48); x.strokeStyle='rgba(160,155,145,.45)'; x.lineWidth=1.5; x.strokeRect(W*(.05+i*.24),H*.05,W*.18,H*.48); x.beginPath(); x.moveTo(W*(.14+i*.24),H*.05); x.lineTo(W*(.14+i*.24),H*.53); x.stroke();}
+    for(let i=0;i<6;i++){x.fillStyle='#b8a898'; x.fillRect(W*(.06+i*.15),H*.65,W*.08,H*.12);}
+    x.fillStyle='rgba(120,115,108,.12)'; x.beginPath(); x.ellipse(W*.72,H*.38,W*.2,H*.06,-.08,0,Math.PI*2); x.fill(); x.fillRect(W*.62,H*.32,W*.04,H*.12);
+    x.fillStyle='#1a1a22'; x.fillRect(W*.08,H*.56,W*.52,H*.06); x.font=`${W*.02}px "Syne Mono",monospace`; x.fillStyle='#c9736a'; x.textAlign='left'; x.fillText('ALL FLIGHTS CANCELLED',W*.1,H*.604);
+  }
+  initScene('sc-classroom', drawClassroom);
+  initScene('sc-stadium', drawStadium);
+  initScene('sc-airport', drawAirport);
+})();
+
+
+// ── SUPPLY CHAIN SHELF
+(function() {
+  const shelvesEl=el('shelves'), btn=el('sup-btn'); if(!shelvesEl) return;
+  const items=[{e:'\uD83E\uDDFB',l:'Toilet Paper',ms:200},{e:'\uD83E\uDDF4',l:'Hand Sanitiser',ms:400},{e:'\uD83D\uDE37',l:'Face Masks',ms:600},{e:'\uD83D\uDC8A',l:'Paracetamol',ms:800},{e:'\uD83E\uDD6B',l:'Tinned Food',ms:1000},{e:'\uD83C\uDF5E',l:'Bread',ms:1200},{e:'\uD83E\uDD5A',l:'Eggs',ms:1400},{e:'\uD83E\uDDFC',l:'Soap',ms:1600},{e:'\uD83E\uDD5B',l:'Milk',ms:1800},{e:'\uD83D\uDD0B',l:'Batteries',ms:2200},{e:'\uD83C\uDF21',l:'Thermometer',ms:2600},{e:'\uD83C\uDF5A',l:'Rice',ms:2800},{e:'\uD83E\uDEB4',l:'Pasta',ms:3000},{e:'\uD83E\uDED9',l:'Dried Food',ms:3200},{e:'\uD83D\uDCA7',l:'Water',ms:3600}];
+  let animated=false;
+  function build() {
+    shelvesEl.innerHTML='';
+    ['Hygiene & Health','Food Essentials','Long-Life Goods'].forEach((lbl,s)=>{
+      const ld=document.createElement('div'); ld.className='shelf-label'; ld.textContent=lbl; shelvesEl.appendChild(ld);
+      const shelf=document.createElement('div'); shelf.className='shelf';
+      for(let i=0;i<5;i++){const item=items[s*5+i]; if(!item) break; const d=document.createElement('div'); d.className='shelf-item'; d.id='si'+( s*5+i); d.style.cssText='background:var(--cream);border:1px solid var(--paper)'; d.textContent=item.e; shelf.appendChild(d);}
+      shelvesEl.appendChild(shelf);
+      if(s<2){const div=document.createElement('div'); div.className='shelf-divider'; shelvesEl.appendChild(div);}
+    });
+  }
+  build();
+  if(btn) btn.addEventListener('click',()=>{
+    if(animated){build(); animated=false; btn.textContent='\u25BA Watch It Empty'; return;}
+    animated=true; btn.textContent='\u21BA Restock';
+    items.forEach((item,i)=>setTimeout(()=>{const d=el('si'+i); if(d) d.classList.add('gone');},item.ms));
+  });
+})();
+
+// ── AURORA RIBBONS
+(function() {
+  const cv=el('auroraCanvas'); if(!cv) return;
+  const ax=cv.getContext('2d');
+  function resize(){cv.width=cv.offsetWidth||1100; cv.height=320;}
+  resize();
+  const pts={cases:[0,.008,.02,.04,.08,.18,.35,.28,.22,.38,.82,.65,.55,.72,1,.88,.72,.58,.48,.42,.38,.3,.22,.18],deaths:[0,.005,.02,.06,.14,.22,.32,.38,.35,.42,.52,.58,.62,.55,.5,.48,.42,.38,.3,.26,.2,.16,.12,.1],recoveries:[0,0,.01,.04,.1,.18,.3,.38,.42,.55,.68,.75,.82,.88,.92,.95,.98,.95,.9,.85,.8,.75,.7,.65]};
+  let progress=0, running=false;
+  const streams=[{d:'cases',c:[[201,115,106],[184,92,82]]},{d:'recoveries',c:[[122,158,142],[90,140,120]]},{d:'deaths',c:[[148,61,53],[120,40,35]]}];
+  function draw(){
+    const W=cv.width,H=cv.height,pad=30,N=pts.cases.length,pW=(W-pad*2)/(N-1);
+    ax.clearRect(0,0,W,H);
+    streams.forEach((s,si)=>{
+      const maxPts=Math.min(Math.floor(progress*N),N); if(maxPts<2) return;
+      const data=pts[s.d];
+      ax.beginPath(); ax.moveTo(pad,H-pad);
+      for(let i=0;i<maxPts;i++){const x=pad+i*pW,y=H-pad-data[i]*(H-pad*2)*.85; if(i===0) ax.lineTo(x,y); else{const px=pad+(i-1)*pW,py=H-pad-data[i-1]*(H-pad*2)*.85; ax.bezierCurveTo((px+x)/2,py,(px+x)/2,y,x,y);}}
+      ax.lineTo(pad+(maxPts-1)*pW,H-pad); ax.closePath();
+      const g=ax.createLinearGradient(0,0,0,H); g.addColorStop(0,`rgba(${s.c[0].join(',')},${si===2?.4:.28})`); g.addColorStop(1,`rgba(${s.c[1].join(',')},0.04)`);
+      ax.fillStyle=g; ax.fill();
+      ax.beginPath();
+      for(let i=0;i<maxPts;i++){const x=pad+i*pW,y=H-pad-data[i]*(H-pad*2)*.85; if(i===0) ax.moveTo(x,y); else{const px=pad+(i-1)*pW,py=H-pad-data[i-1]*(H-pad*2)*.85; ax.bezierCurveTo((px+x)/2,py,(px+x)/2,y,x,y);}}
+      ax.strokeStyle=`rgba(${s.c[0].join(',')},.8)`; ax.lineWidth=2.5; ax.stroke();
+    });
+    ax.beginPath(); ax.moveTo(pad,H-pad); ax.lineTo(W-pad,H-pad); ax.strokeStyle='rgba(255,255,255,.07)'; ax.lineWidth=1; ax.stroke();
+  }
+  onVisible(cv,()=>{if(running)return; running=true; function anim(){progress=Math.min(progress+.007,1); draw(); if(progress<1) requestAnimationFrame(anim);} anim();},.3);
+  window.addEventListener('resize',resize);
+})();
+
+// ── TYPEWRITER REDACTION
+(function() {
+  const container=el('redaction-blocks'); if(!container) return;
+  const items=[
+    {date:'January 14, 2020 — WHO Statement',parts:[{t:'The situation is being closely monitored. There is currently ',r:false},{t:'no evidence of human-to-human transmission',r:true,real:'widespread human transmission occurring'},{t:'. The public should ',r:false},{t:'remain calm',r:true,real:'prepare for significant disruption'},{t:'.',r:false}]},
+    {date:'February 2020 — Government Briefing',parts:[{t:'We are ',r:false},{t:'well-prepared',r:true,real:'not at all prepared'},{t:' for any outbreak. Our hospitals have ',r:false},{t:'sufficient capacity',r:true,real:'critically insufficient capacity'},{t:' and PPE stockpiles are ',r:false},{t:'more than adequate',r:true,real:'dangerously depleted'},{t:'.',r:false}]},
+    {date:'January 2021 — Health Ministry',parts:[{t:'The vaccine rollout is proceeding ',r:false},{t:'on schedule',r:true,real:'months behind plan'},{t:'. All citizens will have ',r:false},{t:'equal access',r:true,real:'deeply unequal access'},{t:'. Supply chains are ',r:false},{t:'robust and resilient',r:true,real:'fragile and frequently broken'},{t:'.',r:false}]},
+  ];
+  items.forEach(item=>{
+    const block=document.createElement('div'); block.className='type-block';
+    const dateEl=document.createElement('div'); dateEl.style.cssText='font-family:"Syne Mono",monospace;font-size:.56rem;letter-spacing:.25em;text-transform:uppercase;color:var(--rose);margin-bottom:.8rem'; dateEl.textContent=item.date; block.appendChild(dateEl);
+    const textEl=document.createElement('div'); textEl.className='type-text';
+    item.parts.forEach(part=>{
+      if(!part.r){textEl.appendChild(document.createTextNode(part.t)); return;}
+      const span=document.createElement('span'); span.className='redact-word';
+      span.textContent=part.t; span.style.cssText='background:var(--ink);color:transparent;border-radius:3px;padding:0 3px;display:inline';
+      span.addEventListener('mouseenter',()=>{span.textContent=part.real; span.style.background='rgba(201,115,106,.15)'; span.style.color='var(--rose)';});
+      span.addEventListener('mouseleave',()=>{span.textContent=part.t; span.style.background='var(--ink)'; span.style.color='transparent';});
+      textEl.appendChild(span);
+    });
+    block.appendChild(textEl); container.appendChild(block);
+  });
+})();
+
+// ── COUNTDOWN
+(function() {
+  function update(){
+    const start=new Date('2019-12-01'),now=new Date();
+    let yrs=now.getFullYear()-start.getFullYear(),mo=now.getMonth()-start.getMonth(),d=now.getDate()-start.getDate();
+    if(d<0){mo--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+    if(mo<0){yrs--;mo+=12;}
+    const cdY=el('cdY'),cdM=el('cdM'),cdD=el('cdD'),cdH=el('cdH'),cdS=el('cdS');
+    if(cdY)cdY.textContent=yrs; if(cdM)cdM.textContent=mo; if(cdD)cdD.textContent=d; if(cdH)cdH.textContent=now.getHours(); if(cdS)cdS.textContent=now.getSeconds();
+  }
+  update(); setInterval(update,1000);
+})();
+
+// ── SOUND TOGGLE
+(function() {
+  const btn=el('snd-btn'); if(!btn) return;
+  let ctx=null,nodes=[],on=false;
+  btn.addEventListener('click',()=>{
+    on=!on; btn.textContent=on?'\uD83D\uDD0A':'\uD83D\uDD07';
+    if(on){
+      if(!ctx) ctx=new(window.AudioContext||window.webkitAudioContext)();
+      nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];
+      [60,120,180].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(); o.type='sine'; o.frequency.value=f; g.gain.value=.016-i*.004; o.connect(g); g.connect(ctx.destination); o.start(); nodes.push(o);});
+      function beep(){if(!on)return; const o=ctx.createOscillator(),g=ctx.createGain(); o.type='sine'; o.frequency.value=880; g.gain.setValueAtTime(0,ctx.currentTime); g.gain.linearRampToValueAtTime(.035,ctx.currentTime+.02); g.gain.linearRampToValueAtTime(0,ctx.currentTime+.18); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+.2); setTimeout(beep,1200+Math.random()*800);}
+      beep();
+    } else { nodes.forEach(n=>{try{n.stop()}catch(e){}}); nodes=[];}
+  });
+})();
+
+// ── INIT REVEALS
+revealOnScroll();
+
+}); // end DOMContentLoaded
+
+</script>
+</body>
+</html>
